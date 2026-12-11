@@ -1,0 +1,816 @@
+# BUILD CHAPTER II — THE WITNESSES
+## THE CHAPTERED ARCHIVE
+
+Build the complete **Chapter II: The Witnesses** section of my existing interactive murder-mystery dinner party app, *The Chaptered Archive*.
+
+This is an extension of the existing app. **Do not rebuild the app from scratch.** Keep the existing design language, navigation, visual identity and technical framework. Make this chapter feel like a natural continuation of the experience.
+
+The app is being used alongside physical materials. It is important that you understand exactly which parts are analogue and which parts are digital.
+
+---
+
+# 1. THE PURPOSE OF THIS CHAPTER
+
+The guests are investigating the mysterious disappearance of a young woman connected to the Archive.
+
+They have already completed Chapter I, in which they identified four literary works:
+
+1. *Alice's Adventures in Wonderland*
+2. *The Great Gatsby*
+3. *Romeo and Juliet*
+4. *Frankenstein*
+
+They now enter Chapter II: **The Witnesses**.
+
+Six characters have been called upon to give their accounts. Each character has seen, heard or knows something that might be relevant to the disappearance.
+
+The guests must:
+- Read the six witness statements.
+- Examine the physical evidence.
+- Interrogate the witnesses by choosing questions in the app.
+- Compare the answers and identify contradictions.
+- Ask one extraordinary question of their own.
+- Complete an investigators' report.
+
+The chapter should feel like a serious investigation, not a simple quiz.
+
+**Important narrative rule:** The guests must not discover the final explanation yet. They should finish this chapter with several suspicions and unanswered questions.
+
+Do not confirm that the missing woman is Alice. Do not confirm that she escaped. Do not reveal whether she is alive or dead.
+
+The final connection between the four books must also remain secret. Do not introduce any hints about the final shared theme.
+
+---
+
+# 2. THE MOST IMPORTANT DESIGN DECISION: ANALOGUE VS DIGITAL
+
+This chapter uses both physical materials and the app.
+
+## A. ANALOGUE — WHAT I WILL PREPARE AND PRINT
+
+The following materials will physically exist at the dinner party:
+
+**1. Six witness statement folders**
+
+Each folder contains one printed witness statement. The guests can pick up, read and discuss the statements.
+
+**2. Six physical witness names/cards**
+
+Each witness should have a physical name card or small profile card, so guests can see who they are interrogating.
+
+**3. Six pieces of physical evidence**
+
+The evidence should be presented as objects or printed evidence cards. Guests can inspect them and discuss their significance.
+
+**4. One Extraordinary Question card**
+
+This is a physical card, kept hidden until the six regular interrogations have been completed.
+
+**5. One printed Investigators' Report**
+
+The guests fill this in together at the end of the chapter.
+
+**6. Optional physical evidence labels**
+
+Each evidence item should have a small, elegant archival label.
+
+The app must not replace these physical materials. It should complement them.
+
+## B. DIGITAL — WHAT THE APP MUST DO
+
+The app is the interactive investigation platform.
+
+It must provide:
+
+- A Chapter II introduction.
+- A digital overview of all six witnesses.
+- A digital evidence room showing the six pieces of evidence.
+- An interrogation interface for selecting questions.
+- A controlled reveal of the prepared answers.
+- A dedicated Extraordinary Question stage.
+- A digital Investigators' Report.
+- A host control panel for managing the chapter.
+- A clear indication of the chapter's progress.
+
+The guests should use one shared device to interact with the app as a team.
+
+There are no individual player accounts, scores or competitions.
+
+The app should always refer to the guests collectively as **The Investigators**.
+
+---
+
+# 3. VISUAL DESIGN AND ATMOSPHERE
+
+Continue the existing design of *The Chaptered Archive*.
+
+The visual style should be:
+
+- Deep forest green.
+- Antique gold.
+- Ivory and parchment.
+- Dark charcoal or black.
+- Elegant serif typography.
+- Subtle paper textures.
+- Archival folders, handwritten annotations and old documents.
+- Delicate transitions resembling the opening of a file or turning of a page.
+
+Avoid:
+- Bright colours.
+- Cartoon graphics.
+- Generic quiz-game design.
+- Modern corporate dashboards.
+- Overly playful animations.
+
+The experience should resemble an elegant, mysterious private archive or an old English country-house investigation.
+
+Use subtle animations when opening a witness file or revealing an answer. Keep them tasteful and relatively quick.
+
+---
+
+# 4. CHAPTER INTRODUCTION
+
+When the host unlocks Chapter II, show the following introduction:
+
+**CHAPTER II — THE WITNESSES**
+
+"Six individuals have been asked to account for their movements and observations.
+
+Each claims to know something.
+
+Some may be mistaken. Some may be withholding information. And some may have misunderstood what they witnessed.
+
+The Archive has preserved their statements.
+
+You are invited to examine them, question their accounts and decide which details deserve your attention.
+
+Remember: a witness may tell the truth without telling the whole truth."
+
+Add a button:
+
+**ENTER THE WITNESS ROOM**
+
+---
+
+# 5. THE SIX WITNESSES
+
+Create a witness overview containing six individual profiles.
+
+Each profile should show:
+- Character name.
+- Literary origin.
+- A suitable symbolic image or illustration.
+- A short status: "Statement available", "Under interrogation" or "Interrogation complete".
+
+Do not display their secrets or prepared answers in the guest-facing overview.
+
+The six witnesses are:
+
+1. White Rabbit — *Alice's Adventures in Wonderland*
+2. Romeo Montague — *Romeo and Juliet*
+3. Jay Gatsby — *The Great Gatsby*
+4. Mad Hatter — *Alice's Adventures in Wonderland*
+5. The Creature — *Frankenstein*
+6. Daisy Buchanan — *The Great Gatsby*
+
+The witnesses should be presented in this order.
+
+---
+
+# 6. ANALOGUE WITNESS STATEMENTS
+
+These statements will be printed and placed in six separate physical folders.
+
+The app should also provide a digital version of each statement, so guests can refer back to them while investigating.
+
+Use the following text EXACTLY. Do not rewrite, shorten or add information.
+
+## WITNESS STATEMENT 01 — WHITE RABBIT
+
+"I encountered a young woman near the eastern passage of the archive.
+
+She carried a small piece of folded paper and appeared to be looking for something.
+
+She asked whether the Queen's grounds had another entrance.
+
+I told her that the Queen permits no such thing.
+
+She asked whether I had ever tried to leave.
+
+I found the question rather inappropriate.
+
+I did not see her again."
+
+## WITNESS STATEMENT 02 — ROMEO MONTAGUE
+
+"I was entrusted with a sealed letter addressed to someone in the garden.
+
+I was instructed to leave it beneath the stone bench.
+
+When I arrived, the bench was empty.
+
+The letter remained sealed. I did not consider it my place to read another person's correspondence.
+
+I heard footsteps beyond the garden wall, but saw no one.
+
+I left the letter where I had been instructed to leave it."
+
+## WITNESS STATEMENT 03 — JAY GATSBY
+
+"I spoke with a young woman in the library.
+
+She seemed familiar with the collection, although I cannot recall having met her before.
+
+She asked me whether a person could ever truly begin again.
+
+I told her that people are rarely willing to abandon what they have built.
+
+She did not seem impressed.
+
+I later noticed that a small paper had been left on the library table.
+
+I assumed it belonged to her."
+
+## WITNESS STATEMENT 04 — MAD HATTER
+
+"She came to my tea party.
+
+She was unusually quiet. Most visitors have something to complain about, but she simply watched the others.
+
+I remember that she asked whether a person could disappear without anyone noticing.
+
+I told her that people disappear all the time. Sometimes they are simply overlooked.
+
+She left without finishing her tea.
+
+I believe she was carrying something, although I cannot remember what."
+
+## WITNESS STATEMENT 05 — THE CREATURE
+
+"I was near the garden wall.
+
+I saw a figure pass through the narrow opening beyond the old stone arch.
+
+The figure carried something small in one hand.
+
+I could not see the face.
+
+I did not approach. People often assume the worst when they see me, and I had no wish to frighten another stranger.
+
+I heard no cry for help.
+
+I cannot tell you who the figure was."
+
+## WITNESS STATEMENT 06 — DAISY BUCHANAN
+
+"I saw Gatsby leave the library after the young woman had gone.
+
+He appeared rather pleased with himself.
+
+He told me that she had been interested in him and had asked his advice.
+
+I do not believe that is what happened.
+
+I saw her leave the library without looking back at him.
+
+I also noticed that Gatsby had taken something from the table after she left.
+
+He has a habit of making other people's stories about himself."
+
+---
+
+# 7. THE EVIDENCE ROOM
+
+Create a digital section called:
+
+**THE EVIDENCE ROOM**
+
+The six physical evidence items will be placed on a separate evidence table at the dinner party.
+
+The app should display six corresponding evidence cards. Each card should have:
+- Evidence number.
+- Evidence name.
+- A neutral description.
+- A button to mark it as examined.
+- An optional notes field for the Investigators.
+
+Do not explain what an item means or reveal its significance.
+
+The six items are:
+
+**EVIDENCE 01 — THE GOLDEN KEY**
+
+A small golden key bearing an engraved rabbit.
+
+**EVIDENCE 02 — THE GLASS BOTTLE**
+
+A small glass bottle with a label reading "DRINK ME".
+
+**EVIDENCE 03 — THE SEALED LETTER**
+
+A sealed letter with the following message written on its exterior:
+
+"Some doors are opened only once."
+
+**EVIDENCE 04 — THE STAINED PAPER**
+
+A piece of folded paper bearing a red stain.
+
+**EVIDENCE 05 — THE SILVER LETTER OPENER**
+
+A silver letter opener found among the papers in the archive.
+
+**EVIDENCE 06 — THE TORN MANUSCRIPT**
+
+A torn page from an unidentified manuscript.
+
+The evidence descriptions must remain neutral. Do not add interpretations, explanations or clues that are not listed above.
+
+The host should be able to mark each item as examined.
+
+The guests should be able to add notes, but these notes must not be required to progress.
+
+---
+
+# 8. THE INTERROGATION SYSTEM
+
+This is the most important interactive part of the chapter.
+
+Create a section called:
+
+**THE INTERROGATION ROOM**
+
+The guests must interrogate all six witnesses.
+
+Each witness has two prepared questions. The group must choose ONE of the two questions for each witness.
+
+There are therefore:
+- Six witnesses.
+- Two possible questions per witness.
+- Six questions to be selected in total.
+
+The guests should discuss which question they want to ask before selecting it.
+
+Once a question has been selected, the app should display the corresponding answer only after the host approves the reveal.
+
+The host reads the answer aloud or allows the guests to read it on the shared device.
+
+After a question has been asked, the app should mark it as used and prevent the group from asking the second prepared question for that witness.
+
+This creates a meaningful choice: the Investigators cannot ask every possible question.
+
+## IMPORTANT INTERACTION RULES
+
+- The guests choose one question per witness.
+- The host controls when the answer is revealed.
+- The app must never reveal both answers for the same witness.
+- The app must not reveal host-only secrets.
+- The app must record which question was selected.
+- The app must display the revealed answer in a visually distinct archival document.
+- The group must complete all six regular interrogations before the Extraordinary Question becomes available.
+
+The host should have a private view of all answers and secrets.
+
+---
+
+# 9. EXACT INTERROGATION QUESTIONS AND ANSWERS
+
+Use the following questions and answers EXACTLY.
+
+Do not paraphrase them.
+
+The questions are guest-facing. The answers are revealed only after the group chooses the question and the host approves the reveal.
+
+## WITNESS 01 — WHITE RABBIT
+
+**QUESTION A**
+
+"What was written on the folded piece of paper?"
+
+**HOST-ONLY ANSWER A**
+
+"I did not read it. I saw only a drawing of a small door and what looked like a key. I thought it best not to involve myself."
+
+**QUESTION B**
+
+"Why did you refuse to tell the young woman about another entrance?"
+
+**HOST-ONLY ANSWER B**
+
+"The Queen has forbidden anyone from discussing the passages beyond her grounds. I have no wish to become involved in her affairs."
+
+**HOST-ONLY SECRET — NEVER SHOW TO GUESTS**
+
+The White Rabbit recognised the drawing. He knows the small door exists and deliberately avoids explaining where it leads. He is protecting the woman but will not admit it.
+
+## WITNESS 02 — ROMEO MONTAGUE
+
+**QUESTION A**
+
+"Who gave you the sealed letter?"
+
+**HOST-ONLY ANSWER A**
+
+"I was approached by a servant near the archive entrance. I was told only that the letter had to reach the garden. I never saw the sender's face."
+
+**QUESTION B**
+
+"Why did you leave the letter beneath the bench without checking its contents?"
+
+**HOST-ONLY ANSWER B**
+
+"I have learned that reading another person's letter can cause more harm than good. I was given a specific instruction and followed it."
+
+**HOST-ONLY SECRET — NEVER SHOW TO GUESTS**
+
+Romeo knows the letter was not addressed to him. He suspects it was meant to help someone, but does not know who.
+
+## WITNESS 03 — JAY GATSBY
+
+**QUESTION A**
+
+"What exactly did the young woman ask you?"
+
+**HOST-ONLY ANSWER A**
+
+"She asked whether a person could leave everything behind and become someone entirely different. I told her that such things are easier to imagine than to accomplish."
+
+**QUESTION B**
+
+"What did you take from the library table?"
+
+**HOST-ONLY ANSWER B**
+
+"A small handwritten note. I thought it might have been intended for me. I later discovered that it contained a drawing of a garden gate."
+
+**HOST-ONLY SECRET — NEVER SHOW TO GUESTS**
+
+Gatsby exaggerates his importance. He wants to believe the woman sought his advice, but there is no evidence that she did.
+
+## WITNESS 04 — MAD HATTER
+
+**QUESTION A**
+
+"What was the young woman carrying when she left?"
+
+**HOST-ONLY ANSWER A**
+
+"A little bottle, I think. Or perhaps it was a cup. There was certainly something small in her hand. I was rather distracted by the tea."
+
+**QUESTION B**
+
+"Why did she ask whether someone could disappear without being noticed?"
+
+**HOST-ONLY ANSWER B**
+
+"She said she was tired of being watched. I told her that being watched and being seen are two very different things."
+
+**HOST-ONLY SECRET — NEVER SHOW TO GUESTS**
+
+The Hatter noticed a bottle but does not know its purpose. His comment suggests that the woman wanted to stop being controlled or observed.
+
+## WITNESS 05 — THE CREATURE
+
+**QUESTION A**
+
+"What was the figure carrying?"
+
+**HOST-ONLY ANSWER A**
+
+"Something small and glass. I could not see its contents. I noticed a glint of metal in the other hand, but I cannot be certain."
+
+**QUESTION B**
+
+"Why did you not approach the figure?"
+
+**HOST-ONLY ANSWER B**
+
+"I have approached people before. They see my appearance and decide what I must be. I did not wish to frighten someone who was already trying to leave."
+
+**HOST-ONLY SECRET — NEVER SHOW TO GUESTS**
+
+The Creature saw a bottle and something metallic. He is the closest witness to the route beyond the garden, but his fear of rejection stopped him from intervening.
+
+## WITNESS 06 — DAISY BUCHANAN
+
+**QUESTION A**
+
+"What did Gatsby take from the library table?"
+
+**HOST-ONLY ANSWER A**
+
+"A small folded paper. He looked at it and put it away. I could not read what was written on it."
+
+**QUESTION B**
+
+"Why do you believe Gatsby has misunderstood the woman's intentions?"
+
+**HOST-ONLY ANSWER B**
+
+"Because he believes every interesting woman must be interested in him. She was not. She barely acknowledged him when she left."
+
+**HOST-ONLY SECRET — NEVER SHOW TO GUESTS**
+
+Daisy is the most reliable witness to Gatsby's behaviour, but she is not entirely neutral. She dislikes Gatsby making other people's stories about himself.
+
+---
+
+# 10. THE EXTRAORDINARY QUESTION
+
+Once the group has interrogated all six witnesses, unlock a new stage.
+
+This stage must not be visible or accessible before all six prepared interrogations are complete.
+
+The physical card will be placed in a sealed envelope. The host gives it to the guests at this point.
+
+The card contains this exact text:
+
+**THE EXTRAORDINARY QUESTION**
+
+"ONE QUESTION REMAINS
+
+You have heard six accounts. You have examined the evidence. Yet one question remains unanswered.
+
+You may ask one witness a question of your own choosing.
+
+Choose carefully. The witness is not obliged to give you the answer you expect."
+
+## HOW IT WORKS
+
+The group may choose ANY ONE of the six witnesses and ask one question in their own words.
+
+This is a spoken interaction, not a multiple-choice question.
+
+The app should:
+1. Show all six witnesses again.
+2. Allow the group to select one witness.
+3. Provide a text box where the host can optionally record the question.
+4. Display a message reminding the host that the witness should answer in character.
+5. Allow the host to mark the Extraordinary Question as completed.
+
+**IMPORTANT: The app must NOT generate the witness's answer using AI.**
+
+I, the host, will answer the question verbally while playing the chosen character.
+
+The app must not invent new facts, generate new clues or improvise additional story information.
+
+## HOST-ONLY CHARACTER GUIDE
+
+Use these guidelines to help me answer questions consistently.
+
+**White Rabbit**
+- Nervous.
+- Evasive.
+- Concerned about the Queen.
+- Protects the woman without openly admitting it.
+
+Fallback line:
+
+"I have told you what I know. I cannot tell you what I do not know."
+
+**Romeo Montague**
+- Sincere.
+- Romantic.
+- Uncomfortable with unanswered messages.
+- Knows only what he has been entrusted with.
+
+Fallback line:
+
+"I can only speak for the letter entrusted to me."
+
+**Jay Gatsby**
+- Polished.
+- Confident.
+- Self-important.
+- Likes to make himself seem more important than he is.
+
+Fallback line:
+
+"I am afraid you are making rather more of this than there is."
+
+**Mad Hatter**
+- Eccentric.
+- Cryptic.
+- Perceptive.
+- Often says something meaningful without fully explaining it.
+
+Fallback line:
+
+"A question is not always improved by an answer."
+
+**The Creature**
+- Quiet.
+- Thoughtful.
+- Defensive when judged.
+- Does not want to frighten or be misunderstood.
+
+Fallback line:
+
+"I saw what I saw. I will not pretend to have seen more."
+
+**Daisy Buchanan**
+- Witty.
+- Observant.
+- Impatient with Gatsby.
+- Often more perceptive than she initially appears.
+
+Fallback line:
+
+"You would be wise to distinguish what Gatsby says from what actually happened."
+
+---
+
+# 11. THE INVESTIGATORS' REPORT
+
+After the Extraordinary Question, unlock the final stage of Chapter II.
+
+Call it:
+
+**THE INVESTIGATORS' REPORT**
+
+The physical report will be printed and completed by the guests together.
+
+The app should provide a matching digital version.
+
+Use these exact questions:
+
+**1. Which witness do you consider least reliable? Why?**
+
+Provide a free-text answer.
+
+**2. Which two witnesses provide accounts that are most closely connected?**
+
+Provide a free-text answer.
+
+**3. Which three pieces of evidence do you consider most significant?**
+
+Allow the group to select three evidence items from the six available.
+
+**4. What do you believe happened in the archive?**
+
+Provide a larger free-text answer.
+
+**5. Who do you currently suspect, and what might their motive be?**
+
+Provide a free-text answer.
+
+At the bottom:
+
+"SUBMITTED BY: THE INVESTIGATORS"
+
+"Signed: __________________________"
+
+The app should allow the host to mark the report as submitted.
+
+Do not grade the answers. There is no correct answer at this stage.
+
+The purpose is to record the group's current theory, not to reveal the solution.
+
+---
+
+# 12. CHAPTER COMPLETION AND TRANSITION
+
+Once the Investigators' Report has been submitted, show:
+
+**THE TESTIMONIES HAVE BEEN RECORDED**
+
+"You have heard the witnesses.
+
+You have examined the evidence.
+
+You have recorded your suspicions.
+
+But the Archive is not yet ready to disclose the truth.
+
+Some stories are not understood by listening alone."
+
+Button:
+
+**CLOSE THE INVESTIGATION**
+
+When the host presses this button, mark Chapter II as complete.
+
+Then display:
+
+**CHAPTER II COMPLETE**
+
+The next stage is Chapter III — The Six-Word Story.
+
+Do not reveal any information about Chapter III's puzzle or its answer.
+
+The host must manually unlock the next chapter.
+
+---
+
+# 13. HOST CONTROL PANEL
+
+Create a private host control panel for this chapter.
+
+This must be separate from the guest-facing interface.
+
+The host must be able to:
+
+- Open and close Chapter II.
+- View the status of all six witness statements.
+- Mark evidence items as examined.
+- See which question has been selected for each witness.
+- Reveal the corresponding prepared answer.
+- View all six prepared answers and secrets.
+- See which witnesses have been interrogated.
+- Unlock the Extraordinary Question stage.
+- Record the Extraordinary Question as completed.
+- View and edit the Investigators' Report.
+- Mark the report as submitted.
+- Complete Chapter II.
+- Reset the chapter if necessary.
+
+**Privacy is important.**
+
+Guest-facing screens must never show:
+- Host-only secrets.
+- Unselected prepared answers.
+- The answer to a question before the host reveals it.
+- The final explanation of the disappearance.
+- Any future chapter's solutions.
+
+Do not rely on a hidden button or a visually concealed section for security. Keep host-only content out of the guest-facing interface and separate it appropriately in the app's architecture.
+
+---
+
+# 14. GAME FLOW AND PROGRESS
+
+The intended sequence is:
+
+1. Host unlocks Chapter II.
+2. Guests read the introduction.
+3. Guests examine the six physical witness folders.
+4. Guests explore the digital witness profiles.
+5. Guests examine the six physical evidence items.
+6. Guests mark evidence as examined in the app.
+7. Guests enter the Interrogation Room.
+8. They choose one question for White Rabbit.
+9. Host reveals the answer.
+10. Repeat for Romeo, Gatsby, Mad Hatter, the Creature and Daisy.
+11. Once all six interrogations are complete, the Extraordinary Question becomes available.
+12. Host gives the physical Extraordinary Question card to the group.
+13. Guests ask one question of their choice to one witness.
+14. Host answers verbally in character.
+15. Guests complete the physical Investigators' Report together.
+16. Host marks the digital report as submitted.
+17. Host closes the investigation and completes Chapter II.
+
+Use clear progress indicators, for example:
+
+- Witness statements: 0/6 reviewed.
+- Evidence: 0/6 examined.
+- Interrogations: 0/6 completed.
+- Extraordinary Question: Locked / Available / Completed.
+- Investigators' Report: Not started / In progress / Submitted.
+
+The app must not automatically advance based on elapsed time. All progression is controlled by the host.
+
+---
+
+# 15. TECHNICAL AND FUNCTIONAL REQUIREMENTS
+
+Please implement this as a functional part of the existing app, not as a static mock-up.
+
+Requirements:
+
+- Use the existing framework and codebase.
+- Keep the existing navigation and visual identity.
+- Make the experience responsive on laptop, tablet and mobile.
+- Optimise the main experience for one shared tablet or laptop.
+- Use working buttons and interactions.
+- Save progress locally so that refreshing the page does not erase the investigation.
+- Do not require paid services, subscriptions or external accounts.
+- Do not introduce unnecessary backend services.
+- Keep the app lightweight and suitable for free hosting through Netlify.
+- Make all host controls functional.
+- Include a reset option for testing.
+- Ensure all text is readable and properly formatted.
+- Do not use timers or automatic time-based transitions.
+
+If the current app uses local storage, continue using it for this chapter.
+
+If the app has a separate host mode, maintain that distinction. Do not expose host information in guest mode.
+
+---
+
+# 16. FINAL CREATIVE DIRECTION
+
+The most important thing is the atmosphere.
+
+The guests should feel as though they are sitting in a private archive, examining documents and questioning characters from four famous literary works.
+
+This should be an elegant, intelligent and slightly unsettling experience.
+
+The app is not the game itself. The physical folders, evidence and printed documents create the atmosphere; the app makes the investigation interactive and keeps the experience organised.
+
+**Do not make the mystery too easy.**
+
+The witnesses should provide partial truths, conflicting impressions and subtle connections. The guests should be able to develop theories, but they must not be able to prove what happened yet.
+
+Above all, preserve the central mystery. The truth about the missing woman must remain hidden until the final stages of the evening.
+
+Build Chapter II with these requirements and integrate it seamlessly into the existing *THE CHAPTERED ARCHIVE* app.

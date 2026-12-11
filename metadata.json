@@ -1,0 +1,8 @@
+{
+  "name": "Supper & Secrets: The Chaptered Archive",
+  "description": "An interactive Victorian literary murder mystery dinner game archive and private host desk.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
