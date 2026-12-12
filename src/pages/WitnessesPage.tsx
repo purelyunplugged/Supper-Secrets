@@ -306,6 +306,12 @@ export function WitnessesPage() {
               You are invited to examine them, question their accounts and decide which details
               deserve your attention.
             </p>
+            {resolved.isClassicPreset && (
+              <p className="text-[#DFCA9B]/90 pt-1">
+                Notice how their sightings split between two connected places—a private library
+                and a moonlit garden stone arch—and guard against confusing two different phials.
+              </p>
+            )}
             <p className="font-display italic text-lg sm:text-xl leading-snug text-[#DFCA9B] pt-1.5">
               Remember: a witness may tell the truth without telling the whole truth.
             </p>
@@ -583,6 +589,13 @@ export function WitnessesPage() {
             <p>You have heard the witnesses.</p>
             <p>You have examined the evidence.</p>
             <p>You have recorded your suspicions.</p>
+            {resolved.isClassicPreset && (
+              <p className="text-[#DFCA9B]/90 pt-1">
+                You now know the blood was real and Alice fell at the stone arch—yet who struck
+                with the silver blade, who sent the bench warning, and what the unfamiliar second
+                phial truly accomplished still wait to be uncovered.
+              </p>
+            )}
             <p>But the Archive is not yet ready to disclose the truth.</p>
             <p className="font-display italic text-lg sm:text-xl leading-snug text-[#DFCA9B] pt-1.5">
               Some stories are not understood by listening alone.

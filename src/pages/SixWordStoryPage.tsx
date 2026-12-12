@@ -84,6 +84,7 @@ export function SixWordStoryPage() {
   }
 
   const ch3 = state.chapter3;
+  const resolved = resolveActiveMystery(state);
   const owlDialogue =
     state.archivistEnhancements?.owlDialogue || DEFAULT_ARCHIVIST_ENHANCEMENTS.owlDialogue;
   const activeGuestIds = Object.keys(state.guestProfiles || {});
@@ -177,6 +178,12 @@ export function SixWordStoryPage() {
 
           <div className="max-w-xl mx-auto space-y-3 text-base sm:text-lg leading-snug text-[#EDE3CE]/92 mb-10">
             <p>You have identified the four restored volumes and questioned six witnesses.</p>
+            {resolved.isClassicPreset && (
+              <p className="text-[#DFCA9B]/90">
+                Yet the sealed warning beneath the stone bench and the second unlabelled phial
+                still lack a clear connection.
+              </p>
+            )}
             <p>
               Yet {totalEnvelopes} sealed word fragments remain withheld. To claim them, the table
               progresses turn by turn — questions remain sealed until it is your turn.
@@ -303,7 +310,15 @@ export function SixWordStoryPage() {
 
           <div className="max-w-lg mx-auto space-y-2.5 text-base leading-snug text-[#EDE3CE]/90 mb-7">
             <p>All six fragments have been placed in order.</p>
-            <p>The suspicion you have long entertained grows harder to ignore.</p>
+            {resolved.isClassicPreset ? (
+              <p>
+                Echoing Romeo’s sealed warning—<em>“Some doors are opened only once.”</em>—these
+                words confront you with the central contradiction: if death’s door opens only once,
+                who struck Alice in the library and how did she cross back?
+              </p>
+            ) : (
+              <p>The suspicion you have long entertained grows harder to ignore.</p>
+            )}
             <p>Yet the Archive has not yet yielded its final secret.</p>
             <p className="font-display italic text-xl text-[#DFCA9B] pt-1">
               The next stage is Chapter IV — The Final Cipher.
@@ -489,8 +504,9 @@ export function SixWordStoryPage() {
           />
 
           <p className="text-base leading-relaxed text-[#EDE3CE]/88 max-w-xl mx-auto mb-7">
-            Consider carefully what these six words imply—and remember that the Archive offers no
-            explanation before its final chapter.
+            {resolved.isClassicPreset
+              ? 'Notice how this stark six-word rule answers Romeo’s sealed bench warning (“Some doors are opened only once.”)—yet leaves one riddle standing for Chapter IV: if death opens only once, who forced that door in the library, and how did Alice pass back through it?'
+              : 'Consider carefully what these six words imply—and remember that the Archive offers no explanation before its final chapter.'}
           </p>
 
           {!state.hiddenDiscoveryIds.includes('chapter3') && (

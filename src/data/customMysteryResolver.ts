@@ -1691,7 +1691,7 @@ export function resolveActiveMystery(state: ArchiveProgressState): ResolvedArchi
       hostFinalSpeechParagraphs: CHAPTER4_HOST_DATA.hostFinalSpeechParagraphs,
       finalRegisterSummary:
         state.archivistEnhancements?.finalRegister?.resolutionSummary?.trim() ||
-        'Alice genuinely died inside the Archive—confirmed by real blood—yet was brought back to life through a mysterious potion distinct from Wonderland’s shrinking bottle.',
+        'Alice was fatally struck by the Queen of Hearts with a silver letter opener in the library, died beside the garden stone arch, and was brought back from genuine death by the White Rabbit using a mysterious herbal-and-ozone second phial distinct from "DRINK ME".',
       fourStoryBooksReference: FOUR_STORY_BOOKS,
     };
   }

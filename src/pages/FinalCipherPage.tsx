@@ -2386,29 +2386,18 @@ export function FinalCipherPage() {
 
                   {resolved.isClassicPreset ? (
                     <div className="max-w-2xl mx-auto space-y-3.5 text-base sm:text-lg leading-relaxed text-[#EDE3CE]/92 text-left">
-                      <p>Tonight, you searched for a murderer.</p>
-                      <p>You searched for a victim.</p>
-                      <p>You followed genuine blood through silent corridors.</p>
-                      <p className="font-display italic text-2xl text-[#DFCA9B] py-1">
-                        And Alice truly died.
-                      </p>
-                      <p className="font-semibold text-[#F2E4C4]">
-                        Her death was real—not a trick, and not an escape in disguise.
-                      </p>
-                      <p>
-                        Like <em>Romeo and Juliet</em>, the mystery turned upon a potion, apparent
-                        finality, and mistaken conclusions at the boundary between life and death—yet
-                        Juliet only slept, whereas Alice crossed the whole threshold of death.
-                      </p>
-                      <p>
-                        And yet, death was not her final chapter. Someone intervened after her death
-                        with a mysterious potion—entirely distinct from Wonderland’s “DRINK ME”
-                        shrinking bottle—and brought her back to life.
-                      </p>
-                      <p>
-                        The silver letter opener, the golden key, and the torn manuscript remain clues
-                        to a night of real peril and a second beginning.
-                      </p>
+                      {resolved.mysteryExplanationParagraphs.map((para, idx) => (
+                        <p
+                          key={idx}
+                          className={
+                            idx === 1
+                              ? 'font-semibold text-[#F2E4C4]'
+                              : ''
+                          }
+                        >
+                          {para}
+                        </p>
+                      ))}
                       {state.customTexts.epilogueResurrectionPublished &&
                         state.customTexts.epilogueResurrectionDetails?.trim() && (
                           <div className="border border-[#C9A86A]/45 bg-[#07130E]/80 px-4 py-3.5 text-sm sm:text-base text-[#DFCA9B] whitespace-pre-line">

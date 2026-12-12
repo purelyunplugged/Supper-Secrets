@@ -304,9 +304,9 @@ Whether the errand served lovers divided by ancient blood or a desperate soul st
 
 When I reached the orchard gate, the stone bench stood deserted beneath a silver rind of moon, yet the air felt heavy with sudden stillness.
 
-As I turned back toward the ivy wall, a faint stir troubled the leaves—followed by a sharp, choked gasp that made me think too bitterly of apothecaries, cold stone, and messages that come too late.
+As I turned back toward the ivy wall near the garden stone arch, a faint stir troubled the leaves—followed by a sharp, choked gasp that made me think too bitterly of apothecaries, cold stone, and messages that come too late.
 
-Someone hurried beyond the mortar bearing something small in glass, yet no torch answered them.
+Someone hurried past the garden masonry bearing something small in glass, yet no torch answered them.
 
 I left the letter untouched where my oath had bound me to place it, praying I had not carried doom in wax.`,
     questionA: 'Who entrusted you with that wax-sealed letter?',
@@ -326,9 +326,9 @@ We spoke briefly beneath the brass lamp. The stranger asked me whether any wealt
 
 I told them a man can repeat anything if he reaches hard enough, yet even my guest seemed unconvinced that time ever surrenders what it has taken.
 
-They stepped away before I could press my point, glancing nervously toward the corridor as though someone else were waiting.
+They stepped toward the velvet curtains before I could press my point, glancing nervously over one shoulder as though someone else were waiting there.
 
-Afterward, I noticed a folded sheet near the writing blotter and slipped it into my waistcoat, assuming it had been left for me—though my fingers came away faintly damp.`,
+Afterward, I noticed a torn corner of folded paper beside the writing blotter and slipped it into my waistcoat, assuming it had been left for me—though my fingers came away faintly damp.`,
     questionA: 'What exactly did this visitor ask about calling a breath back or rewriting an ending?',
     questionB: 'What did you see on the folded sheet you pocketed from the desk?',
   },
@@ -340,9 +340,9 @@ Afterward, I noticed a folded sheet near the writing blotter and slipped it into
     portraitUrl: witnessCreatureImg,
     statement: `I kept within the damp shadow of the garden wall, where the evergreens shield me from the harsh stare of lamps.
 
-Through a break in the masonry I beheld a slender human figure falter beside the stone arch—small and delicate in the moonlight, pressing one hand against a dark stain spread across a folded sheet.
+Through a break in the masonry I beheld a slender human figure falter beneath the stone arch—small and delicate in the moonlight, pressing one hand against a dark stain spread across a folded sheet.
 
-Before I could decide whether to step forward, a second shadowed shape knelt quickly beside them. In its pale hand it held a slender glass phial that caught the moon; nearby, cold metal glinted among the fallen leaves.
+Before I could decide whether to step forward, a second shadowed shape knelt quickly beside them. In its pale, gloved hand it held a slender glass phial that caught the moon; nearby, cold golden metal glinted among the fallen leaves.
 
 I heard no cry of pursuit, only the terrible quiet that follows a mortal blow—or a desperate vigil beside one already cold.
 
@@ -362,11 +362,11 @@ I cannot swear whether the figure bearing that phial brought ruin or a strange d
 
 Naturally he insisted our caller had come merely to ask his philosophy on turning back clocks—honestly, Jay has the most exhausting habit of mistaking panic for admiration.
 
-From the doorway I caught only the briefest glimpse of a pale coat hurrying past the heavy velvet drapes, looking dreadfully shaken and glancing back toward the hall.
+From the doorway I caught only the briefest glimpse of a pale coat hurrying away past the heavy velvet drapes toward the garden wing, looking dreadfully shaken and clutching paper to their ribs.
 
 Whoever it was did not stay to flatter him—not for a single second.
 
-And before Jay came strolling out to boast to me, I noticed the silver letter opener pushed askew beside the blotter, and saw Jay hastily fold up a stained scrap of paper and tuck it inside his waistcoat.
+And before Jay came strolling out to boast to me, I noticed the silver letter opener pushed askew beside the blotter, and saw Jay hastily fold up a stained corner of paper and tuck it inside his waistcoat.
 
 I do wish he wouldn’t pocket evidence as though it were a party favour.`,
     questionA: 'Was there anything else disturbed on the writing table besides the silver opener?',
@@ -380,15 +380,15 @@ I do wish he wouldn’t pocket evidence as though it were a party favour.`,
     portraitUrl: witnessWhiteRabbitImg,
     statement: `I was hurrying along the eastern corridor—already twelve minutes behind my pocket-watch, or possibly a whole quarter-hour—when I heard Her Grace’s voice thunder across the conservatory.
 
-Something terrible had happened near the side gallery. Someone lay motionless beyond the threshold, pale as winter parchment, with crimson soaked into a folded sheet beside a small golden key.
+Something terrible had happened just outside the garden arch beside the side gallery. Someone lay motionless upon the stones, pale as winter parchment, with crimson soaked into a folded sheet beside a small golden key.
 
 My heart nearly stopped upon the flagstones! I thought at once of the “DRINK ME” bottle from our own hall—yet a different phial glinted near the skirting, narrower and utterly unfamiliar to me.
 
 Please understand, I dared not linger! If Her Grace found me standing beside blood and stopped clocks, she would have shouted for my head within three ticks of the chimes.
 
-Someone whispered my name in the dark, or perhaps only the wind stirred the velvet curtains as footsteps approached.
+Someone whispered my name in the dark, or perhaps only the wind stirred the ivy beside the garden passage as footsteps drew near.
 
-I cannot tell you who brought the strange bottle, nor whose hand struck first—I adjusted my collar and bolted down the passage before the hour struck.`,
+I cannot tell you who brought the strange bottle, nor whose hand struck first—I adjusted my collar and bolted down the eastern passage before the hour struck.`,
     questionA: 'How could you tell that narrow phial was different from the "DRINK ME" bottle?',
     questionB: 'Did you hear anyone return to that corridor after you fled?',
   },
@@ -398,7 +398,7 @@ I cannot tell you who brought the strange bottle, nor whose hand struck first—
     name: 'Mad Hatter',
     origin: "Alice's Adventures in Wonderland",
     portraitUrl: witnessMadHatterImg,
-    statement: `Someone slid onto the bench at the far end of the long table just before the second kettle went stone cold.
+    statement: `Someone slid onto the bench at the far end of the long tea table earlier this evening, just before the second kettle went stone cold.
 
 Pale as chalk they were—not the usual sort of pale after a bad riddle, mind you, though faces play awful tricks when time refuses to budge past six o’clock.
 
@@ -408,7 +408,7 @@ Out of nowhere they asked whether a heart that truly stops between two ticks of 
 
 I said when Time himself stops speaking to you, endings look terribly permanent—until somebody unscrews the mainspring.
 
-When I looked down to wind my watch again, the chair was empty, the torn page lay fluttering, and the strange little phial had vanished into the dark.`,
+When I looked down to wind my watch again, the chair was empty, the torn page lay fluttering, and the strange little phial had vanished toward the house.`,
     questionA: 'You noticed that phial wasn’t from your tea tray—how did it differ from "DRINK ME"?',
     questionB: 'Why did someone ask you whether a stopped heart could beat again on the third tick?',
   },
@@ -420,38 +420,43 @@ export const EVIDENCE_ITEMS: EvidenceItem[] = [
     id: 'golden-key',
     numberLabel: 'EVIDENCE 01',
     title: 'THE GOLDEN KEY',
-    description: 'A small golden key bearing an engraved rabbit, recovered near the corridor threshold.',
+    description:
+      'A small golden key bearing an engraved rabbit, recovered upon the stones beside the garden arch.',
   },
   {
     id: 'glass-bottle',
     numberLabel: 'EVIDENCE 02',
     title: 'THE GLASS BOTTLE',
-    description: 'A small glass bottle with a weathered paper label reading "DRINK ME".',
+    description:
+      'A small glass bottle with a weathered paper label reading "DRINK ME", discovered beside the garden arch.',
   },
   {
     id: 'sealed-letter',
     numberLabel: 'EVIDENCE 03',
     title: 'THE SEALED LETTER',
     description:
-      'A sealed letter with the following message written on its exterior: "Some doors are opened only once."',
+      'A wax-sealed letter found tucked beneath the courtyard stone bench, reading: "Some doors are opened only once."',
   },
   {
     id: 'stained-paper',
     numberLabel: 'EVIDENCE 04',
     title: 'THE STAINED PAPER',
-    description: 'A piece of folded paper stained with genuine blood.',
+    description:
+      'A folded piece of library stationery stained with genuine crimson blood—with one damp corner noticeably torn away.',
   },
   {
     id: 'silver-letter-opener',
     numberLabel: 'EVIDENCE 05',
     title: 'THE SILVER LETTER OPENER',
-    description: 'A silver letter opener found among the disturbed papers in the archive.',
+    description:
+      'A silver letter opener found knocked askew beside an overturned inkwell on the private library desk.',
   },
   {
     id: 'torn-manuscript',
     numberLabel: 'EVIDENCE 06',
     title: 'THE TORN MANUSCRIPT',
-    description: 'A torn page from an unidentified manuscript speaking of endings and the faint possibility of a second beginning.',
+    description:
+      'A torn page from an unidentified manuscript left near the tea table, speaking of fixed endings and the faint possibility of a second beginning.',
   },
 ];
 
@@ -1111,19 +1116,19 @@ Keeper of the Private Collection`,
   aliceLetterTitle: 'A LETTER FROM ALICE',
   aliceLetterBody: `Dear whoever finds this,
 
-If you are reading these lines, then the dust of the Archive has finally begun to settle, and you have reached the secret kept behind the clock.
+If you are reading these lines, then you have followed the trail behind the clock and gathered what six frightened witnesses could only see in halves.
 
-I know what the red stain upon the paper told you. It was not ink, nor wax, nor a trick played upon your eyes.
+Let me set down what the dark stain on that library paper already told you. It was not ink, nor wax, nor a trick played upon your eyes.
 
 What happened to me was real. I truly died.
 
-For a little while, every clock in Wonderland might as well have stopped altogether. The corridor grew quiet, the pages closed, and even I believed that my story had reached its final line.
+All evening I had felt the Queen’s sentence closing in upon me, and carried a torn page that promised endings might yet be challenged—alongside a slim, unlabelled phial kept apart from my "DRINK ME" bottle. Inside the quiet library, while I was still speaking to Mr. Gatsby, I caught the sudden flash of the Queen’s fury and the silver blade from the desk before I could even cry out.
+
+I pressed a folded sheet against my side, hurried past the velvet curtains and the garden bench, and reached the cold stone arch as my strength failed. The key and my ordinary bottle slipped from my hand, and the world went wholly dark.
 
 And yet, death did not keep me.
 
-Someone returned through the stillness with a strange little phial—nothing at all like the "DRINK ME" bottle upon the table—and poured a draught that called me back from the dark. In Verona, Juliet only slept behind a borrowed stillness; I crossed the whole threshold and was brought back anyway.
-
-I still scarcely understand what magic, grief, or mercy moved the hand that saved me—or why the Queen’s court and the Rabbit’s hurried footsteps crossed paths on that very night. Some mysteries stay folded inside the margin even after breath returns.
+Through the stillness, someone who had tried too late to warn me knelt beside my body on the stones, drew out that second slender phial of bitter herbs and lightning, and poured its last drops between my lips. When my breath tore back into me and I whispered the White Rabbit’s name, footsteps bolted down the eastern passage in terror—and I survived to leave these pages behind the clock.
 
 Do not mourn me as though the book is shut.
 
@@ -1132,8 +1137,7 @@ Death was real—yet it was not my last chapter.
 Yours,
 
 Alice`,
-  epilogueResurrectionDetails:
-    '[Host Editable Placeholder — Keep hidden until you finalize your table’s version: Enter who brought Alice back to life, whether they also caused her death, the exact nature of the resurrection potion, and the confirmed roles of the Queen of Hearts and the White Rabbit.]',
+  epilogueResurrectionDetails: '',
   epilogueResurrectionPublished: false,
 };
 
@@ -1238,94 +1242,94 @@ export const CHAPTER_BRIEFS: Record<ChapterInvestigationBrief['id'], ChapterInve
   prologue: {
     id: 'prologue',
     phaseLabel: 'The Incident',
-    centralQuestion: 'What has happened in the Archive?',
+    centralQuestion: 'What has happened inside the Archive tonight?',
     objective:
-      'Establish the disturbance within the private collection and convene the table as investigators.',
+      'Piece together the shredded incident report to learn why four books and six witnesses are tied to one real crime.',
     taskSteps: [
       'Assemble the six physical fragments of the confidential incident report.',
-      'Read the Archivist’s opening briefing together and confirm the incident.',
+      'Note what the report confirms: real foul play, four disturbed volumes, recovered exhibits, and six conflicting witness accounts.',
     ],
     discoveryHeading: 'AN INCIDENT REPORTED',
     discoverySummary:
-      'A grave incident within the Archive has been reported under unclear circumstances. Whether a crime has occurred—or who was involved—remains unknown.',
+      'A genuine crime has occurred inside the private wing. Four literary shelves were disturbed and six figures saw pieces of the same hour—yet the victim’s name and which volumes hold the trail remain locked.',
   },
   chapter1: {
     id: 'chapter1',
     phaseLabel: 'Chapter I · The Four Stories',
-    centralQuestion: 'Which four literary works have been removed from the Archive?',
+    centralQuestion: 'Which four literary worlds cross paths in tonight’s incident?',
     objective:
-      'Identify the four missing literary works and restore their titles to the collection.',
+      'Identify all four missing volumes so you know whose corridors, rules, and witnesses enter the case.',
     taskSteps: [
-      'Unseal all six physical envelopes—each holds four literary clues (24 clues in total).',
-      'Compare fragments aloud across the table and enter all four missing book titles.',
+      'Unseal all six envelopes—each carries four literary fragments (24 clues in total).',
+      'Compare clues aloud around the table and restore all four book titles to the Archive shelf.',
     ],
-    discoveryHeading: 'THE COLLECTION HAS BEEN RESTORED',
+    discoveryHeading: 'THE FOUR VOLUMES RESTORED',
     discoverySummary:
-      'Four stories. Four identities. Four volumes returned to the Archive.',
+      'Romeo and Juliet, The Great Gatsby, Frankenstein, and Alice’s Adventures in Wonderland are back on the shelf. Next, six witnesses drawn from these very four worlds await questioning.',
   },
   chapter2: {
     id: 'chapter2',
     phaseLabel: 'Chapter II · The Witnesses',
     centralQuestion:
-      'What truly happened inside the Archive, and what are the witnesses concealing?',
+      'Who fell inside the Archive, did she truly die, and how do two locations and two bottles connect?',
     objective:
-      'Reconstruct what befell the victim inside the Archive and test conflicting witness testimonies against the bloodstained and physical exhibits.',
+      'Establish the victim, verify whether the blood is genuine, trace the trail from the library desk to the garden stone arch, and file your report.',
     taskSteps: [
-      'Review all six witness statements and notice where their descriptions converge or conflict.',
-      'Examine all six physical exhibits recovered from the scene.',
-      'Choose one prepared question for each witness, pose one Extraordinary Question, and complete the sequential Investigators’ Report.',
+      'Read all six witness statements carefully—notice where the Library Desk (Gatsby & Daisy) and the Garden Stone Arch (Romeo, Creature & White Rabbit) connect.',
+      'Examine all six physical exhibits and compare the "DRINK ME" bottle against talk of a narrower second phial.',
+      'Interrogate each witness once, agree on one Extraordinary Question, and complete the 8-step Investigators’ Report.',
     ],
-    discoveryHeading: 'THE INVESTIGATION REMAINS INCOMPLETE',
+    discoveryHeading: 'A GENUINE DEATH CONFIRMED — MOTIVE & RESCUE STILL UNEXPLAINED',
     discoverySummary:
-      'The testimonies reveal genuine blood, fear, and rumours of a mysterious phial—yet neither the full cause of death nor what followed in the dark has been settled.',
+      'You established that Alice truly bled and died beside the stone arch after fleeing the disturbed library desk—yet who wielded the silver blade, why a sealed bench note warned her, and what the second phial did remain hidden.',
   },
   chapter3: {
     id: 'chapter3',
     phaseLabel: 'Chapter III · The Six-Word Story',
-    centralQuestion: 'What hidden fragment has been concealed inside the four volumes?',
+    centralQuestion: 'What does the hidden six-word truth reveal about that sealed bench warning?',
     objective:
-      'Earn six sealed fragments through shared literary recall and uncover the hidden six-word statement.',
+      'Answer literary queries across the four restored volumes to recover six sealed words and unlock the truth about death’s threshold.',
     taskSteps: [
-      'Answer the 36 literary questions to unseal the six investigator word envelopes.',
-      'Arrange all six recovered words into the concealed statement and submit for verification.',
+      'Answer the mixed examination questions drawn from all four books to unseal the six word envelopes.',
+      'Arrange the six words into one sentence echoing the sealed letter ("Some doors are opened only once.") and verify it.',
     ],
-    discoveryHeading: 'THE SIX-WORD STORY HAS BEEN RESTORED',
+    discoveryHeading: 'THE SIX-WORD STORY RESTORED',
     discoverySummary:
-      'A six-word fragment has been verified and entered into the Investigators’ Archive.',
+      'The hidden phrase reframes the entire case: death is meant to be a one-way threshold, yet something opened that door from within. Next, decode the four dossiers to find Alice’s hidden record.',
   },
   chapter4: {
     id: 'chapter4',
     phaseLabel: 'Chapter IV · The Final Cipher',
-    centralQuestion: 'Where has the final record been hidden?',
+    centralQuestion: 'Where did Alice leave the truth—and who struck, warned, and revived her?',
     objective:
-      'Restore the four archival dossiers, uncover the Archivist’s concealed indexing system, locate each hidden word in the books, and arrange them into the final instruction.',
+      'Match all four dossiers by publication year, trace the Codex coordinates to uncover where the last letter is hidden, and reveal the full reconstruction.',
     taskSteps: [
-      'Match each sealed archival dossier and emblem to its restored volume and confirm their publication chronology.',
-      'Assemble the Archivist’s indexing fragments, solve the dossier clues or consult the Reference Codex, extract all four words, and arrange the hidden four-word instruction.',
+      'Restore each dossier to its matching book and lock their historical order (1597 → 1818 → 1865 → 1925).',
+      'Decode each coordinate word in the Reference Codex, assemble the four-word directive, and recover the packet behind the clock.',
     ],
-    discoveryHeading: 'THE FINAL MESSAGE HAS BEEN DECIPHERED',
+    discoveryHeading: 'THE FINAL MESSAGE & COMPLETE TRUTH REVEALED',
     discoverySummary:
-      'Dossiers restored and all four book coordinates decoded, yielding the hidden instruction: LOOK BEHIND THE CLOCK.',
+      'LOOK BEHIND THE CLOCK leads straight to Alice’s final words and the complete solution: the Queen of Hearts struck in the library, Alice truly died at the stone arch, and the White Rabbit revived her with the second phial.',
   },
   epilogue: {
     id: 'epilogue',
-    phaseLabel: 'Epilogue · The Truth',
-    centralQuestion: 'What really happened to Alice?',
+    phaseLabel: 'Epilogue · The Truth & Final Page',
+    centralQuestion: 'What happened to Alice—and why did these four books belong together all along?',
     objective:
-      'Unseal the final correspondence recovered behind the clock and confront the truth of Alice’s genuine death and unexpected return.',
+      'Read Alice’s own letter recovered behind the clock, seal the complete case record, and uncover the hidden bond uniting all four stories.',
     taskSteps: [
-      'Read Alice’s final letter together and review the complete reconstruction.',
-      'Record the investigators’ names for your commemorative Archive certificates.',
+      'Unseal and read A Letter From Alice alongside the verified Final Record.',
+      'Wait for the Archivist to open the final postscript revealing the single word uniting all four volumes.',
     ],
-    discoveryHeading: 'CASE CLOSED — THE TRUTH OF THE ARCHIVE',
+    discoveryHeading: 'CASE CLOSED — DEATH REAL, RETURN TRUE',
     discoverySummary:
-      'Alice genuinely died inside the Archive—the blood and fatal harm were real. Yet echoing Romeo and Juliet while crossing a deeper threshold, a mysterious potion (distinct from Wonderland’s "DRINK ME" bottle) brought her back to life.',
+      'Alice truly died from the Queen of Hearts’s silver blade inside the library and was genuinely brought back to life by the White Rabbit’s unlabelled herbal-and-ozone phial—leaving only one overarching secret across the Archive.',
   },
 };
 
 // First Ending — Shown in Epilogue once the truth about Alice is revealed
 export const EPILOGUE_FINAL_RECORD = {
-  eyebrow: 'First Ending · Case Resolution',
+  eyebrow: 'First Ending · Complete Case Resolution',
   title: 'THE FINAL RECORD',
   openingLines: [
     'The investigation is closed.',
@@ -1335,18 +1339,17 @@ export const EPILOGUE_FINAL_RECORD = {
   ],
   pivotLine: 'Yet death was not her final chapter.',
   revealLines: [
-    'The victim was Alice.',
-    'She genuinely died—and was brought back to life.',
+    'The victim was Alice—struck down by the Queen of Hearts, dead upon the cold stones, and brought back to life by a terrified White Rabbit.',
+    'Every witness and every exhibit formed a single unbroken chain.',
   ],
   factualExplanations: [
-    'Alice did not stage her disappearance or merely run away; she suffered a real, fatal end.',
-    'The dark stain on the folded paper was genuine blood—evidence of something grave and fatal.',
-    'Her apparent finality echoes Romeo and Juliet, yet differs decisively: Juliet only slept, whereas Alice truly died.',
-    'Someone intervened after her death using a mysterious potion that brought her back to life.',
-    'That resurrection potion is entirely distinct from Wonderland’s “DRINK ME” shrinking bottle.',
-    'The golden key retains its link to Alice and the White Rabbit—though its role on that night was never a simple farewell.',
-    'The silver letter opener and torn manuscript belong to a night of mortal peril and a second beginning, without proving one single weapon by themselves.',
-    'Certain identities and motives—who brought Alice back, what the potion truly was, and who caused her death—remain sealed unless recorded by the Archivist.',
+    'Before the ambush, Alice sat at the Mad Hatter’s frozen tea table studying the Torn Manuscript—seeking a way to challenge fixed literary endings—and carrying a slender unlabelled phial smelling of bitter herbs and ozone.',
+    'The Queen of Hearts, enraged by Alice’s defiance ("Off with her head!"), bullied the White Rabbit into betraying which wing Alice entered. Realizing Her Grace meant true murder, the Rabbit cloaked himself and paid Romeo Montague to hide the sealed warning ("Some doors are opened only once.") beneath the stone bench.',
+    'Minutes later in the private library, as Jay Gatsby stood lost in vanity beneath the brass lamp, the Queen of Hearts snatched the silver letter opener from the desk, stabbed Alice once in the chest (overturning the inkwell), and slipped away before Daisy entered.',
+    'Pressing a folded library sheet against genuine, fatal bleeding—leaving one torn corner that Gatsby obliviously pocketed—Alice fled past Daisy to the garden stone arch, dropped her rabbit-engraved Golden Key and ordinary "DRINK ME" bottle, let out a dying gasp heard by Romeo, and truly died in full view of The Creature.',
+    'Arriving moments too late, the White Rabbit knelt beside Alice’s body (seen in moonlight by The Creature), retrieved her unlabelled herbal-and-ozone phial—strictly separate from Wonderland’s "DRINK ME" shrinking bottle—and poured every drop between her lips to restart her stopped heart.',
+    'When Alice awakened and faintly whispered the Rabbit’s name in the dark, he mistook it for a watcher, left the empty phial by the skirting, and bolted down the eastern corridor in mortal dread of the Queen.',
+    'Unlike Romeo and Juliet—where Juliet merely slept behind a harmless potion—Alice suffered genuine injury and genuine death before crossing back through a door meant to open only once.',
   ],
 } as const;
 
@@ -1628,7 +1631,7 @@ export const DEFAULT_ARCHIVIST_ENHANCEMENTS: import('../types/archive').Archivis
   finalRegister: {
     unlockedByHost: false,
     resolutionSummary:
-      'Alice genuinely died inside the Archive—confirmed by real blood—yet was brought back to life through a mysterious potion distinct from Wonderland’s shrinking bottle. Echoing Romeo and Juliet yet crossing death itself, her return closed the record while leaving the secret of TIME inscribed across all four volumes.',
+      'Inside the private library, the Queen of Hearts fatally stabbed Alice with the silver letter opener while Jay Gatsby lingered in vanity. Alice bled genuinely onto a folded sheet, staggered to the garden stone arch, and truly died—before the White Rabbit, who had earlier sent Romeo Montague with a warning note, revived her using the unlabelled herbal-and-ozone second phial distinct from Wonderland’s "DRINK ME" bottle, leaving the secret of TIME inscribed across all four volumes.',
   },
 };
 

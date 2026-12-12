@@ -278,7 +278,7 @@ export function buildPersonalArchiveDossierFromState(
         name: resolved.victimName,
         bookTitle: victimBookTitle,
         summary: resolved.isClassicPreset
-          ? 'Alice suffered a genuine, fatal assault inside the Archive, yet was returned from death by a mysterious intervention distinct from Wonderland’s ordinary lore.'
+          ? 'Targeted by the Queen of Hearts and fatally wounded in the library with the silver letter opener, Alice suffered genuine death beside the garden stone arch before the remorseful White Rabbit revived her with an unlabelled herbal-and-ozone phial distinct from "DRINK ME".'
           : resolved.victimRoleNote ||
             `${resolved.victimName} of ${victimBookTitle} stood at the quiet centre of the evening’s events.`,
       }

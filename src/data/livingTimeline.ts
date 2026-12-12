@@ -872,11 +872,11 @@ function buildHostMasterChronology(
     {
       id: 'host-classic-2',
       chronologyOrder: 20,
-      timeWindow: 'Dusk · Orchard Gate',
-      phaseTitle: '2. The Clandestine Errand & Sealed Warning',
+      timeWindow: 'Dusk · Yew Trees & Courtyard Gate',
+      phaseTitle: '2. The Coerced Betrayal & Sealed Warning Letter',
       location: 'Courtyard Stone Bench',
       actualTruth:
-        'A cloaked figure paid Romeo Montague beside the yew trees to leave the wax-sealed note ("Some doors are opened only once.") beneath the stone bench—echoing Verona’s perilous threshold between death, potion, and return.',
+        'Cornered by the Queen of Hearts into revealing which wing Alice entered, the White Rabbit realized Her Grace meant real murder. Cloaked, he paid Romeo Montague beside the yew trees to leave the wax-sealed warning ("Some doors are opened only once.") beneath the stone bench—echoing Verona’s perilous threshold between death, potion, and return.',
       surfaceAppearance:
         'Romeo obeyed out of poetic honour and soon fled in dread when he heard a choked gasp nearby and saw someone slip away with small glass.',
       linkedWitnessIds: ['romeo-montague'],
@@ -894,13 +894,13 @@ function buildHostMasterChronology(
     {
       id: 'host-classic-3',
       chronologyOrder: 30,
-      timeWindow: 'c. 6:30 PM · Library Desk',
-      phaseTitle: '3. Panic in the Library & Gatsby’s Vanity Cover-Up',
-      location: 'Private Library',
+      timeWindow: 'c. 6:30 PM · Private Library',
+      phaseTitle: '3. Library Encounter, The Queen’s Ambush & Gatsby’s Vanity',
+      location: 'Private Library & Velvet Curtains',
       actualTruth:
-        'Alice entered the library trembling and desperate, asking Jay Gatsby whether wealth or willpower can ever rewrite an ending after blood or ink spills. During her panic, the inkwell tipped and the silver letter opener shifted askew. After she fled, Gatsby pocketed a damp blood-flecked sheet—obliviously boasting to Daisy that she admired him.',
+        'Alice entered trembling, asking Jay Gatsby whether willpower can rewrite an ending after blood or ink spills. While Gatsby turned toward the shelves in vanity, the Queen of Hearts tracked Alice to the velvet curtains, snatched the silver letter opener from the desk, stabbed Alice once in the chest (overturning the inkwell), and vanished. Alice grabbed a folded sheet against her bleeding wound—leaving a damp corner Gatsby obliviously pocketed—and fled past Daisy.',
       surfaceAppearance:
-        'Gatsby paints a calm philosophical chat; Daisy exposes the panic and disturbed desk, keeping secondary suspicion hovering over Gatsby.',
+        'Gatsby paints a calm philosophical chat; Daisy exposes the panic, overturned inkwell, and crooked silver opener, keeping secondary suspicion hovering over Gatsby.',
       linkedWitnessIds: ['jay-gatsby', 'daisy-buchanan'],
       linkedEvidenceIds: ['silver-letter-opener', 'stained-paper'],
       guestVisibility:
@@ -922,12 +922,12 @@ function buildHostMasterChronology(
       id: 'host-classic-4',
       chronologyOrder: 40,
       timeWindow: 'c. 6:55 PM · Garden Stone Arch',
-      phaseTitle: '4. Alice’s Genuine Death & The Kneeling Figure',
+      phaseTitle: '4. Alice’s Genuine Death & The Kneeling Rescuer',
       location: 'Garden Wall & Stone Arch',
       actualTruth:
-        'Alice genuinely died inside the Archive—her blood on the folded sheet was completely real, never staged. At the stone arch, The Creature saw her collapse pressing her hand over warm crimson blood, while a second shadowed figure knelt close holding the slender phial.',
+        'Alice staggered out under the stone arch pressing the folded paper against genuine crimson blood, dropped her rabbit-engraved Golden Key and "DRINK ME" bottle, gasped a dying breath heard by Romeo, and truly died on the stones in full view of The Creature. Minutes too late to prevent the strike, the White Rabbit knelt beside her corpse holding the slender phial.',
       surfaceAppearance:
-        'Guests debate whether the Queen of Hearts’s threats led to murder, whether the silver opener was used, or whether the kneeling shadow dealt the blow or tried to save her.',
+        'Guests prove the blood and death are genuine, while debating whether the kneeling shadow dealt the blow or tried to save her.',
       linkedWitnessIds: ['the-creature'],
       linkedEvidenceIds: ['stained-paper'],
       guestVisibility:
@@ -941,18 +941,18 @@ function buildHostMasterChronology(
           ? 'Creature confirmed genuine warm blood and kneeling phial figure.'
           : 'Full Creature blood & kneeling-figure detail not yet uncovered.',
       hostNote:
-        'Who caused Alice’s fatal wound (e.g., Queen of Hearts vs. another hand) remains intentionally Host-customizable unless published in Epilogue texts.',
+        'Confirmed Host Canon: The Queen of Hearts inflicted the fatal wound in the library; the kneeling figure was the White Rabbit reviving Alice.',
     },
     {
       id: 'host-classic-5',
       chronologyOrder: 50,
-      timeWindow: 'c. 7:12 PM · Eastern Corridor',
-      phaseTitle: '5. Two Bottles Discovered & The Resurrection Intervention',
+      timeWindow: 'c. 7:12 PM · Stone Arch → Eastern Corridor',
+      phaseTitle: '5. Two Bottles & The Rabbit’s Panicked Flight',
       location: 'Eastern Corridor & Side-Gallery',
       actualTruth:
-        'While the Queen of Hearts bellowed down the hedges, the White Rabbit arrived twelve minutes late beside the fallen body, the golden key, and TWO distinct bottles: Wonderland’s familiar "DRINK ME" shrinking bottle and the unfamiliar second phial (bitter herbs & ozone). Unlike Juliet’s sleeping draught, Alice truly died—yet someone administered that mysterious second phial and brought her back to life.',
+        'Beside the dropped Golden Key and Wonderland’s familiar "DRINK ME" shrinking bottle, the White Rabbit retrieved Alice’s unlabelled herbal-and-ozone phial and poured it between her lips, bringing her back to life. When Alice faintly whispered his name in the dark corridor, the Rabbit mistook it for a watcher, left the empty phial by the skirting, and bolted screaming about Her Grace.',
       surfaceAppearance:
-        'The Rabbit’s sheer terror and silence make him look suspiciously involved, while guests often mistake "DRINK ME" for poison until cross-examining him and the Hatter.',
+        'The Rabbit’s terror and silence make him look suspiciously involved, while guests often mistake "DRINK ME" for poison until cross-examining him and the Hatter.',
       linkedWitnessIds: ['white-rabbit'],
       linkedEvidenceIds: ['golden-key', 'glass-bottle'],
       guestVisibility:
@@ -968,7 +968,7 @@ function buildHostMasterChronology(
         ? 'Guests uncovered the White Rabbit’s two-bottle distinction.'
         : 'Guests have not yet forced the Rabbit’s two-bottle admission.',
       hostNote:
-        'Whether the Rabbit helped administer the resurrection phial or another figure returned to save Alice is yours to confirm or leave mysterious.',
+        'Two-bottle rule: "DRINK ME" is strictly a red herring; the unlabelled bitter-herbs-and-ozone phial restored Alice.',
     },
     {
       id: 'host-classic-6',
@@ -977,7 +977,7 @@ function buildHostMasterChronology(
       phaseTitle: '6. Four Books Hidden, Six-Word Cipher & Clock Envelope',
       location: 'Reference Shelves & Behind the Clock',
       actualTruth:
-        'Alice’s final letter was concealed behind the Archive clock, indexed across four volumes unified by TIME (1597 Romeo & Juliet → 1818 Frankenstein → 1865 Alice → 1925 Gatsby). The Archivist opened the case leaving four books and six witnesses for the dinner table to reconstruct.',
+        'Recovered and shaken, Alice left her final letter concealed behind the Archive clock, indexed across four volumes unified by TIME (1597 Romeo & Juliet → 1818 Frankenstein → 1865 Alice → 1925 Gatsby). The Archivist opened the case leaving four books and six witnesses for the table to reconstruct.',
       surfaceAppearance:
         'Guests solve Chapters I–IV progressively until decoding LOOK BEHIND THE CLOCK.',
       linkedWitnessIds: [],
@@ -1002,15 +1002,15 @@ function buildHostMasterChronology(
       actualTruth:
         state.customTexts?.epilogueResurrectionPublished &&
         state.customTexts?.epilogueResurrectionDetails?.trim()
-          ? `Alice died genuinely and returned alive via the mysterious second phial. Custom Host Note Published: ${state.customTexts.epilogueResurrectionDetails.trim()}`
-          : 'Alice genuinely died—and truly returned to life via the second phial. The door opened once, yet opened again. Any additional culprit/accomplice details remain under Host discretion.',
+          ? `Queen of Hearts struck Alice with the silver letter opener; Alice genuinely died and was brought back by the White Rabbit via the herbal-ozone second phial. Custom Host Note Published: ${state.customTexts.epilogueResurrectionDetails.trim()}`
+          : 'Alice genuinely died from the Queen of Hearts’s library strike and truly returned to life when the White Rabbit poured the unlabelled herbal-ozone phial. Death’s door opened once, yet opened again.',
       surfaceAppearance:
         'Strictly sealed from guests until Host unseals Alice’s Letter in Chapter IV.',
       linkedWitnessIds: [],
       linkedEvidenceIds: [],
       guestVisibility: ch4LetterUnlocked ? 'discovered' : 'hidden',
       guestVisibilityNote: ch4LetterUnlocked
-        ? 'Alice’s Letter & resurrection truth revealed to guests.'
+        ? 'Alice’s Letter & full resurrection truth revealed to guests.'
         : 'Strictly hidden from guests until Epilogue unlock.',
     },
   ];

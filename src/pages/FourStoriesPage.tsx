@@ -704,6 +704,12 @@ export function FourStoriesPage() {
             {isAppOnly
               ? 'The four missing literary works have been verified. Proceed to unwrap your digital folios and read their restored covers and complete editions.'
               : 'The four missing literary works have been verified. Unwrap the four physical volumes and proceed to unseal their restored covers and complete editions.'}
+            {resolved.isClassicPreset && (
+              <span className="block mt-2 text-[#DFCA9B]/90">
+                Six figures drawn directly from these four shelves stand ready in Chapter II to
+                give conflicting accounts of tonight’s crime.
+              </span>
+            )}
           </p>
 
           <button

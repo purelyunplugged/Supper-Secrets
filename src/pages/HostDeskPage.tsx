@@ -40,7 +40,11 @@ import {
   HOST_PREPARATION_CHECKLIST,
   NAV_ITEMS,
 } from '../data/archiveContent';
-import { CHAPTER2_REPORT_STEPS, HOST_FULL_SOLUTION } from '../data/hostKey';
+import {
+  ARCHIVIST_TRUE_ACCOUNT,
+  CHAPTER2_REPORT_STEPS,
+  HOST_FULL_SOLUTION,
+} from '../data/hostKey';
 import { resolveActiveMystery } from '../data/customMysteryResolver';
 import { SavedRoomSummary, useArchive } from '../context/ArchiveContext';
 import { Chapter4SymbolId, ChapterId, EnvelopeStatus } from '../types/archive';
@@ -233,6 +237,10 @@ export function HostDeskPage() {
   const [inspectorLeafIndex, setInspectorLeafIndex] = useState<number>(0);
   const [showChapter1Key, setShowChapter1Key] = useState(true);
   const [showSolutionText, setShowSolutionText] = useState(false);
+  const [storyBibleSection, setStoryBibleSection] = useState<
+    'overview' | 'timeline' | 'witnesses' | 'evidence' | 'links' | 'chapters'
+  >('overview');
+  const [storyBibleCopied, setStoryBibleCopied] = useState(false);
   const [showAnalogueQuizAnswers, setShowAnalogueQuizAnswers] = useState(true);
   const [showAnalogueWitnessScripts, setShowAnalogueWitnessScripts] = useState(false);
   const [roomDraft, setRoomDraft] = useState(roomId);
@@ -3343,138 +3351,493 @@ export function HostDeskPage() {
             </p>
           ) : resolved.isClassicPreset ? (
             <div className="space-y-6 text-sm sm:text-base leading-relaxed text-[#EDE3CE]/90">
-              <div className="archival-card p-5">
-                <h3 className="text-lg font-display font-semibold text-[#DFCA9B] mb-2">
-                  The Truth of the Investigation
-                </h3>
-                <p className="mb-3">{HOST_FULL_SOLUTION.summary}</p>
-                <p className="mb-3">
-                  <strong className="text-[#F2E4C4]">Resurrection &amp; Unconfirmed Roles:</strong>{' '}
-                  {HOST_FULL_SOLUTION.accomplices}
-                </p>
-                <p className="mb-3">
-                  <strong className="text-[#F2E4C4]">Method:</strong> {HOST_FULL_SOLUTION.method}
-                </p>
-                <p>
-                  <strong className="text-[#F2E4C4]">Key Distinctions &amp; Open Questions:</strong>{' '}
-                  {HOST_FULL_SOLUTION.redHerrings}
-                </p>
-              </div>
+              {/* QUICK REFERENCE: WHAT REALLY HAPPENED? + STORY BIBLE NAV */}
+              <div className="border border-[#C9A86A]/55 bg-[#0A1A13] p-5 sm:p-6 space-y-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[#C9A86A]/25">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C9A86A] mb-1">
+                      Strict Host-Only Reference · {ARCHIVIST_TRUE_ACCOUNT.title}
+                    </p>
+                    <h3 className="text-xl sm:text-2xl font-display font-semibold text-[#F2E4C4]">
+                      WHAT REALLY HAPPENED? — Complete Definitive Solution
+                    </h3>
+                    <p className="text-xs text-[#BFB49C] mt-0.5">
+                      {ARCHIVIST_TRUE_ACCOUNT.subtitle}
+                    </p>
+                  </div>
 
-              <div className="archival-card p-5">
-                <h3 className="text-lg font-display font-semibold text-[#DFCA9B] mb-3">
-                  The Three Suspects &amp; Misdirections
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-                  {HOST_FULL_SOLUTION.suspects.map((suspect) => (
-                    <div
-                      key={suspect.name}
-                      className="border border-[#C9A86A]/25 bg-[#07130E] p-4 space-y-2"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const text = [
+                        'THE ARCHIVIST’S TRUE ACCOUNT — WHAT REALLY HAPPENED?',
+                        '',
+                        ...ARCHIVIST_TRUE_ACCOUNT.whatReallyHappenedSummary,
+                        '',
+                        'THE 10 DEFINITIVE TRUTHS:',
+                        ...ARCHIVIST_TRUE_ACCOUNT.tenDefinitiveTruths.map(
+                          (item) => `${item.number}. ${item.question}\n   ${item.answer}`
+                        ),
+                        '',
+                        'CHRONOLOGICAL RECONSTRUCTION:',
+                        ...ARCHIVIST_TRUE_ACCOUNT.chronologicalPhases.map(
+                          (p) =>
+                            `[${p.timeWindow}] ${p.phaseTitle} (${p.location})\n- Actual: ${p.whatActuallyHappened}\n- Witnesses believed: ${p.whatWitnessesBelieved}\n- Guests suspect: ${p.whatGuestsInitiallySuspect}\n- Eventual discovery: ${p.whatGuestsEventuallyDiscover}`
+                        ),
+                      ].join('\n');
+                      navigator.clipboard?.writeText(text).then(() => {
+                        setStoryBibleCopied(true);
+                        window.setTimeout(() => setStoryBibleCopied(false), 2200);
+                      });
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#C9A86A]/45 text-xs uppercase tracking-[0.14em] text-[#DFCA9B] hover:bg-[#142B20] self-start md:self-auto shrink-0"
+                  >
+                    {storyBibleCopied ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-300" strokeWidth={1.4} />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" strokeWidth={1.3} />
+                    )}
+                    <span>{storyBibleCopied ? 'Copied Summary' : 'Copy Story Bible'}</span>
+                  </button>
+                </div>
+
+                {/* Plain-language Host quick brief */}
+                <div className="space-y-2.5 text-sm text-[#EDE3CE]/95">
+                  {ARCHIVIST_TRUE_ACCOUNT.whatReallyHappenedSummary.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+
+                {/* Story Bible Section Switcher */}
+                <div className="flex flex-wrap gap-2 pt-3 border-t border-[#C9A86A]/20">
+                  {(
+                    [
+                      { id: 'overview', label: '10 Definitive Answers & Suspects' },
+                      { id: 'timeline', label: 'Chronological Reconstruction' },
+                      { id: 'witnesses', label: '6 Private Witness Dossiers' },
+                      { id: 'evidence', label: '6 Evidence Chain Dossiers' },
+                      { id: 'links', label: '4 Books, Cipher & Red Herrings' },
+                      { id: 'chapters', label: 'Chapter-by-Chapter Host Guide' },
+                    ] as const
+                  ).map((tabBtn) => (
+                    <button
+                      key={tabBtn.id}
+                      type="button"
+                      onClick={() => setStoryBibleSection(tabBtn.id)}
+                      className={`px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] border transition-colors ${
+                        storyBibleSection === tabBtn.id
+                          ? 'bg-[#C9A86A] text-[#091711] border-[#C9A86A] font-semibold'
+                          : 'border-[#C9A86A]/35 text-[#DFCA9B] hover:bg-[#13291E]'
+                      }`}
                     >
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C9A86A]">
-                        {suspect.role}
-                      </p>
-                      <p className="font-display text-lg font-semibold text-[#F2E4C4]">
-                        {suspect.name}
-                      </p>
-                      <p className="text-[#BFB49C]">
-                        <strong className="text-[#EDE3CE]">Suspected Motive:</strong>{' '}
-                        {suspect.motive}
-                      </p>
-                      <p className="text-[#BFB49C]">
-                        <strong className="text-[#EDE3CE]">Guest Theory:</strong>{' '}
-                        {suspect.guestInterpretation}
-                      </p>
-                      <p className="text-[#DFCA9B]">
-                        <strong className="text-[#F2E4C4]">Host Truth:</strong> {suspect.hostTruth}
-                      </p>
-                    </div>
+                      {tabBtn.label}
+                    </button>
                   ))}
                 </div>
               </div>
 
-              <div className="archival-card p-5">
-                <h3 className="text-lg font-display font-semibold text-[#DFCA9B] mb-3">
-                  True Meaning of the Six Physical Exhibits
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-                  {HOST_FULL_SOLUTION.evidenceTruths.map((item) => (
-                    <div
-                      key={item.id}
-                      className="border border-[#C9A86A]/20 bg-[#07130E] p-3.5 space-y-1.5"
-                    >
-                      <p className="font-display text-base font-semibold text-[#F2E4C4]">
-                        {item.title}
-                      </p>
-                      <p className="text-[#BFB49C]">
-                        <strong className="text-[#EDE3CE]">Initially Suspected:</strong>{' '}
-                        {item.suspectedMeaning}
-                      </p>
-                      <p className="text-[#DFCA9B]">
-                        <strong className="text-[#F2E4C4]">Host Truth:</strong> {item.hostTruth}
-                      </p>
+              {storyBibleSection === 'overview' && (
+                <>
+                  <div className="archival-card p-5 space-y-4">
+                    <h3 className="text-lg font-display font-semibold text-[#DFCA9B]">
+                      The Ten Core Truths of the Mystery
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                      {ARCHIVIST_TRUE_ACCOUNT.tenDefinitiveTruths.map((item) => (
+                        <div
+                          key={item.number}
+                          className="border border-[#C9A86A]/20 bg-[#07130E] p-3.5 space-y-1"
+                        >
+                          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C9A86A]">
+                            0{item.number === 10 ? '10' : item.number} · {item.question}
+                          </p>
+                          <p className="text-[#EDE3CE]/90">{item.answer}</p>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </div>
 
-              <div className="archival-card p-5">
-                <h3 className="text-lg font-display font-semibold text-[#DFCA9B] mb-3">
-                  All Puzzle Solutions
-                </h3>
-                <ul className="space-y-2 text-sm">
-                  <li>
-                    <strong className="text-[#F2E4C4]">Chapter I — Four Stories:</strong>{' '}
-                    {HOST_FULL_SOLUTION.puzzleAnswers.fourStoriesBooks.join(' · ')}
-                  </li>
-                  <li>
-                    <strong className="text-[#F2E4C4]">Hidden Shared Theme:</strong>{' '}
-                    <span className="font-mono text-[#DFCA9B]">
-                      {HOST_FULL_SOLUTION.puzzleAnswers.fourStoriesTheme}
-                    </span>
-                  </li>
-                  <li>
-                    <strong className="text-[#F2E4C4]">Chapter III — Six-Word Story:</strong>{' '}
-                    <span className="font-mono text-[#DFCA9B]">
-                      {state.chapter3.hostTargetSentence.trim() ||
-                        HOST_FULL_SOLUTION.puzzleAnswers.sixWordStory}
-                    </span>
-                  </li>
-                  <li>
-                    <strong className="text-[#F2E4C4]">Final Cipher Chronology:</strong>{' '}
-                    {HOST_FULL_SOLUTION.puzzleAnswers.finalCipherOrder}
-                  </li>
-                  <li>
-                    <strong className="text-[#F2E4C4]">Final Cipher Words:</strong>{' '}
-                    <span className="font-mono text-[#DFCA9B]">
-                      {HOST_FULL_SOLUTION.puzzleAnswers.finalCipherAnswer}
-                    </span>
-                  </li>
-                </ul>
-              </div>
+                  <div className="archival-card p-5">
+                    <h3 className="text-lg font-display font-semibold text-[#DFCA9B] mb-2">
+                      Definitive Case Summary
+                    </h3>
+                    <p className="mb-3">{HOST_FULL_SOLUTION.summary}</p>
+                    <p className="mb-3">
+                      <strong className="text-[#F2E4C4]">Roles Across the Mystery:</strong>{' '}
+                      {HOST_FULL_SOLUTION.accomplices}
+                    </p>
+                    <p className="mb-3">
+                      <strong className="text-[#F2E4C4]">Method &amp; Sequence:</strong>{' '}
+                      {HOST_FULL_SOLUTION.method}
+                    </p>
+                    <p>
+                      <strong className="text-[#F2E4C4]">Key Distinctions &amp; Misdirection:</strong>{' '}
+                      {HOST_FULL_SOLUTION.redHerrings}
+                    </p>
+                  </div>
 
-              <div className="archival-card p-5">
-                <h3 className="text-lg font-display font-semibold text-[#DFCA9B] mb-1">
-                  Second Ending Key — The Secret of TIME (Post-Epilogue Only)
-                </h3>
-                <p className="text-xs text-[#BFB49C] mb-3">
-                  Unlock via Chapter IV Host Controls (Step 4) only after the guests complete the
-                  Alice Epilogue.
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-                  {HOST_FULL_SOLUTION.timeRetrospective.map((entry) => (
-                    <div
-                      key={entry.bookTitle}
-                      className="border border-[#C9A86A]/20 bg-[#07130E] p-3.5"
-                    >
-                      <p className="font-display text-base font-semibold text-[#F2E4C4] mb-1">
-                        {entry.bookTitle} — <span className="text-[#DFCA9B]">TIME</span>
-                      </p>
-                      <p className="text-[#BFB49C]">{entry.themeNote}</p>
+                  <div className="archival-card p-5">
+                    <h3 className="text-lg font-display font-semibold text-[#DFCA9B] mb-3">
+                      Key Figures: Culprit, Rescuer &amp; Primary Misdirection
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                      {HOST_FULL_SOLUTION.suspects.map((suspect) => (
+                        <div
+                          key={suspect.name}
+                          className="border border-[#C9A86A]/25 bg-[#07130E] p-4 space-y-2"
+                        >
+                          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C9A86A]">
+                            {suspect.role}
+                          </p>
+                          <p className="font-display text-lg font-semibold text-[#F2E4C4]">
+                            {suspect.name}
+                          </p>
+                          <p className="text-[#BFB49C]">
+                            <strong className="text-[#EDE3CE]">Suspected Motive:</strong>{' '}
+                            {suspect.motive}
+                          </p>
+                          <p className="text-[#BFB49C]">
+                            <strong className="text-[#EDE3CE]">Guest Theory:</strong>{' '}
+                            {suspect.guestInterpretation}
+                          </p>
+                          <p className="text-[#DFCA9B]">
+                            <strong className="text-[#F2E4C4]">Host Truth:</strong>{' '}
+                            {suspect.hostTruth}
+                          </p>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </div>
+                </>
+              )}
+
+              {storyBibleSection === 'timeline' && (
+                <div className="archival-card p-5 space-y-4">
+                  <div>
+                    <h3 className="text-lg font-display font-semibold text-[#DFCA9B]">
+                      Complete Chronological Reconstruction
+                    </h3>
+                    <p className="text-xs text-[#BFB49C]">
+                      Separates what actually occurred from what witnesses believed, what guests
+                      initially suspect, and what they eventually discover.
+                    </p>
+                  </div>
+                  <div className="space-y-4">
+                    {ARCHIVIST_TRUE_ACCOUNT.chronologicalPhases.map((phase) => (
+                      <div
+                        key={phase.stepNumber}
+                        className="border border-[#C9A86A]/25 bg-[#07130E] p-4 space-y-2.5 text-xs sm:text-sm"
+                      >
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#C9A86A]/15 pb-2">
+                          <h4 className="font-display text-base sm:text-lg font-semibold text-[#F2E4C4]">
+                            {phase.stepNumber}. {phase.phaseTitle}
+                          </h4>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A86A]">
+                            {phase.timeWindow} · {phase.location}
+                          </span>
+                        </div>
+                        <p className="text-[#F2E4C4]">
+                          <strong className="text-[#C9A86A]">What Actually Happened:</strong>{' '}
+                          {phase.whatActuallyHappened}
+                        </p>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                          <div className="border border-[#C9A86A]/15 bg-[#0A1812] p-2.5">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#DFCA9B] mb-1">
+                              Witnesses Believed
+                            </p>
+                            <p className="text-[#BFB49C]">{phase.whatWitnessesBelieved}</p>
+                          </div>
+                          <div className="border border-[#C9A86A]/15 bg-[#0A1812] p-2.5">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#DFCA9B] mb-1">
+                              Guests Initially Suspect
+                            </p>
+                            <p className="text-[#BFB49C]">{phase.whatGuestsInitiallySuspect}</p>
+                          </div>
+                          <div className="border border-[#C9A86A]/15 bg-[#0A1812] p-2.5">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-300/90 mb-1">
+                              Guests Eventually Discover
+                            </p>
+                            <p className="text-[#EDE3CE]/90">{phase.whatGuestsEventuallyDiscover}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
+
+              {storyBibleSection === 'witnesses' && (
+                <div className="archival-card p-5 space-y-4">
+                  <div>
+                    <h3 className="text-lg font-display font-semibold text-[#DFCA9B]">
+                      Private Host Dossiers — All Six Witnesses
+                    </h3>
+                    <p className="text-xs text-[#BFB49C]">
+                      Every character holds a distinct link in the actual night’s events, colored by
+                      their literary blind spots.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    {ARCHIVIST_TRUE_ACCOUNT.witnessDossiers.map((wd) => (
+                      <div
+                        key={wd.witnessId}
+                        className="border border-[#C9A86A]/25 bg-[#07130E] p-4 space-y-2"
+                      >
+                        <div className="border-b border-[#C9A86A]/15 pb-2">
+                          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C9A86A]">
+                            {wd.bookTitle}
+                          </p>
+                          <h4 className="font-display text-lg font-semibold text-[#F2E4C4]">
+                            {wd.name}
+                          </h4>
+                        </div>
+                        <p>
+                          <strong className="text-[#DFCA9B]">Actual Involvement:</strong>{' '}
+                          {wd.actualInvolvement}
+                        </p>
+                        <p className="text-[#BFB49C]">
+                          <strong className="text-[#EDE3CE]">Personally Witnessed:</strong>{' '}
+                          {wd.personallyWitnessed}
+                        </p>
+                        <p className="text-[#BFB49C]">
+                          <strong className="text-[#EDE3CE]">Known &amp; Concealed:</strong>{' '}
+                          {wd.knownButConcealed}
+                        </p>
+                        <p className="text-[#BFB49C]">
+                          <strong className="text-[#EDE3CE]">Incorrectly Believed:</strong>{' '}
+                          {wd.incorrectlyBelieved}
+                        </p>
+                        <p className="text-[#BFB49C]">
+                          <strong className="text-[#EDE3CE]">Motive for Withholding:</strong>{' '}
+                          {wd.motiveForWithholding}
+                        </p>
+                        <p className="text-[#BFB49C]">
+                          <strong className="text-[#EDE3CE]">Relationship to Alice:</strong>{' '}
+                          {wd.relationshipToAlice}
+                        </p>
+                        <p className="text-[#BFB49C]">
+                          <strong className="text-[#EDE3CE]">Link to Queen &amp; Rabbit:</strong>{' '}
+                          {wd.connectionToCulpritAndRescuer}
+                        </p>
+                        <p className="text-emerald-200/90">
+                          <strong className="text-emerald-300">Why They Matter:</strong>{' '}
+                          {wd.importanceToMystery}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {storyBibleSection === 'evidence' && (
+                <div className="archival-card p-5 space-y-4">
+                  <div>
+                    <h3 className="text-lg font-display font-semibold text-[#DFCA9B]">
+                      Complete Evidence Chain — All Six Physical Exhibits
+                    </h3>
+                    <p className="text-xs text-[#BFB49C]">
+                      Origin, chain of custody, real role, why suspicious, and when guests grasp its
+                      true significance.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    {ARCHIVIST_TRUE_ACCOUNT.evidenceChain.map((ev) => (
+                      <div
+                        key={ev.evidenceId}
+                        className="border border-[#C9A86A]/25 bg-[#07130E] p-4 space-y-2"
+                      >
+                        <h4 className="font-display text-base sm:text-lg font-semibold text-[#F2E4C4] border-b border-[#C9A86A]/15 pb-1.5">
+                          {ev.title}
+                        </h4>
+                        <p className="text-[#BFB49C]">
+                          <strong className="text-[#EDE3CE]">Origin:</strong> {ev.origin}
+                        </p>
+                        <p className="text-[#BFB49C]">
+                          <strong className="text-[#EDE3CE]">Handled / Discovered By:</strong>{' '}
+                          {ev.handledOrDiscoveredBy}
+                        </p>
+                        <p className="text-[#F2E4C4]">
+                          <strong className="text-[#C9A86A]">What Actually Happened:</strong>{' '}
+                          {ev.whatActuallyHappened}
+                        </p>
+                        <p className="text-[#BFB49C]">
+                          <strong className="text-[#EDE3CE]">Why Initially Suspicious:</strong>{' '}
+                          {ev.whyInitiallySuspicious}
+                        </p>
+                        <p className="text-[#DFCA9B]">
+                          <strong className="text-[#F2E4C4]">What It Really Reveals:</strong>{' '}
+                          {ev.whatItReallyReveals}
+                        </p>
+                        <p className="text-emerald-200/90">
+                          <strong className="text-emerald-300">When Guests Understand:</strong>{' '}
+                          {ev.whenAndHowGuestsUnderstand}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {storyBibleSection === 'links' && (
+                <>
+                  <div className="archival-card p-5 space-y-4">
+                    <h3 className="text-lg font-display font-semibold text-[#DFCA9B]">
+                      Misdirections &amp; Red Herrings Debunked
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                      {ARCHIVIST_TRUE_ACCOUNT.redHerringsExplained.map((rh) => (
+                        <div
+                          key={rh.title}
+                          className="border border-[#C9A86A]/20 bg-[#07130E] p-3.5 space-y-1.5"
+                        >
+                          <p className="font-display text-base font-semibold text-[#F2E4C4]">
+                            {rh.title}
+                          </p>
+                          <p className="text-[#BFB49C]">
+                            <strong className="text-[#EDE3CE]">Surface Suspicion:</strong>{' '}
+                            {rh.surfaceSuspicion}
+                          </p>
+                          <p className="text-[#DFCA9B]">
+                            <strong className="text-[#F2E4C4]">True Explanation:</strong>{' '}
+                            {rh.actualTruth}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="archival-card p-5 space-y-4">
+                    <h3 className="text-lg font-display font-semibold text-[#DFCA9B]">
+                      Why These Four Books Belong Together (+ Six-Word &amp; Clock Cipher)
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#EDE3CE]/90 border-l-2 border-[#C9A86A] pl-3">
+                      {ARCHIVIST_TRUE_ACCOUNT.sixWordAndClockBridge}
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                      {ARCHIVIST_TRUE_ACCOUNT.fourBooksAndCipherConnections.map((b) => (
+                        <div
+                          key={b.bookTitle}
+                          className="border border-[#C9A86A]/20 bg-[#07130E] p-3.5 space-y-1.5"
+                        >
+                          <p className="font-display text-base font-semibold text-[#F2E4C4]">
+                            {b.bookTitle} ({b.year})
+                          </p>
+                          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9A86A]">
+                            Witnesses: {b.witnesses}
+                          </p>
+                          <p className="text-[#BFB49C]">{b.narrativeRoleInMystery}</p>
+                          <p className="text-[#DFCA9B]">
+                            <strong className="text-[#F2E4C4]">TIME Thread:</strong>{' '}
+                            {b.timeConnection}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="archival-card p-5">
+                    <h3 className="text-lg font-display font-semibold text-[#DFCA9B] mb-3">
+                      All Puzzle Solutions
+                    </h3>
+                    <ul className="space-y-2 text-sm">
+                      <li>
+                        <strong className="text-[#F2E4C4]">Chapter I — Four Stories:</strong>{' '}
+                        {HOST_FULL_SOLUTION.puzzleAnswers.fourStoriesBooks.join(' · ')}
+                      </li>
+                      <li>
+                        <strong className="text-[#F2E4C4]">Hidden Shared Theme:</strong>{' '}
+                        <span className="font-mono text-[#DFCA9B]">
+                          {HOST_FULL_SOLUTION.puzzleAnswers.fourStoriesTheme}
+                        </span>
+                      </li>
+                      <li>
+                        <strong className="text-[#F2E4C4]">Chapter III — Six-Word Story:</strong>{' '}
+                        <span className="font-mono text-[#DFCA9B]">
+                          {state.chapter3.hostTargetSentence.trim() ||
+                            HOST_FULL_SOLUTION.puzzleAnswers.sixWordStory}
+                        </span>
+                      </li>
+                      <li>
+                        <strong className="text-[#F2E4C4]">Final Cipher Chronology:</strong>{' '}
+                        {HOST_FULL_SOLUTION.puzzleAnswers.finalCipherOrder}
+                      </li>
+                      <li>
+                        <strong className="text-[#F2E4C4]">Final Cipher Words:</strong>{' '}
+                        <span className="font-mono text-[#DFCA9B]">
+                          {HOST_FULL_SOLUTION.puzzleAnswers.finalCipherAnswer}
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="archival-card p-5">
+                    <h3 className="text-lg font-display font-semibold text-[#DFCA9B] mb-1">
+                      Second Ending Key — The Secret of TIME (Post-Epilogue Only)
+                    </h3>
+                    <p className="text-xs text-[#BFB49C] mb-3">
+                      Unlock via Chapter IV Host Controls only after the guests complete the Alice
+                      Epilogue.
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                      {HOST_FULL_SOLUTION.timeRetrospective.map((entry) => (
+                        <div
+                          key={entry.bookTitle}
+                          className="border border-[#C9A86A]/20 bg-[#07130E] p-3.5"
+                        >
+                          <p className="font-display text-base font-semibold text-[#F2E4C4] mb-1">
+                            {entry.bookTitle} — <span className="text-[#DFCA9B]">TIME</span>
+                          </p>
+                          <p className="text-[#BFB49C]">{entry.themeNote}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {storyBibleSection === 'chapters' && (
+                <div className="archival-card p-5 space-y-4">
+                  <div>
+                    <h3 className="text-lg font-display font-semibold text-[#DFCA9B]">
+                      Chapter-by-Chapter Host Pacing Guide
+                    </h3>
+                    <p className="text-xs text-[#BFB49C]">
+                      What you know privately vs. what guests experience, learn, and must wait to
+                      discover at each stage.
+                    </p>
+                  </div>
+                  <div className="space-y-3 text-xs sm:text-sm">
+                    {ARCHIVIST_TRUE_ACCOUNT.chapterHostFlow.map((step) => (
+                      <div
+                        key={step.chapterId}
+                        className="border border-[#C9A86A]/25 bg-[#07130E] p-4 space-y-2"
+                      >
+                        <h4 className="font-display text-base sm:text-lg font-semibold text-[#F2E4C4]">
+                          {step.chapterTitle}
+                        </h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          <p className="text-[#BFB49C]">
+                            <strong className="text-[#DFCA9B]">What Host Knows:</strong>{' '}
+                            {step.whatHostKnows}
+                          </p>
+                          <p className="text-[#BFB49C]">
+                            <strong className="text-[#EDE3CE]">What Guests Do:</strong>{' '}
+                            {step.whatGuestsExperience}
+                          </p>
+                          <p className="text-emerald-200/90">
+                            <strong className="text-emerald-300">What Guests Learn Here:</strong>{' '}
+                            {step.whatGuestsLearnHere}
+                          </p>
+                          <p className="text-[#BFB49C]">
+                            <strong className="text-[#C9A86A]">What Remains Sealed:</strong>{' '}
+                            {step.whatRemainsOpen}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <div className="space-y-6 text-sm sm:text-base leading-relaxed text-[#EDE3CE]/90">
