@@ -34,6 +34,7 @@ import { Chapter4SymbolId } from '../types/archive';
 import { HootsworthCompanionCard } from '../components/ProfessorHootsworth';
 import { ArchivistMilestoneStamp } from '../components/ArchivistStamps';
 import { formatApprovalLabel } from '../utils/approvalLabel';
+import { getTableInvestigatorRoster } from '../utils/investigatorImmersion';
 
 const SYMBOL_ORDER: Chapter4SymbolId[] = ['rose', 'creature', 'rabbit', 'green-light'];
 
@@ -82,6 +83,7 @@ export function FinalCipherPage() {
   } | null>(null);
   const isAppOnly = state.playMode === 'digital-hostless';
   const resolved = resolveActiveMystery(state);
+  const roster = getTableInvestigatorRoster(state, localGuestId);
 
   const ch4Stage = state.chapter4.stage;
   const localEnteredChronologyHook = Boolean(
@@ -2489,7 +2491,12 @@ export function FinalCipherPage() {
                 }
                 body={
                   resolved.isClassicPreset
-                    ? state.customTexts.aliceLetterBody
+                    ? roster.hasNamedPlayers
+                      ? state.customTexts.aliceLetterBody.replace(
+                          /^Dear whoever finds this,/im,
+                          `Dear ${roster.addressedList},`
+                        )
+                      : state.customTexts.aliceLetterBody
                     : resolved.victimLetterBody
                 }
                 slowReveal={ch4.stage === 'letter'}

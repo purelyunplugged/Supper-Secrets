@@ -41,6 +41,8 @@ import {
   ReliabilityStatusControl,
 } from '../components/ReliabilityStatusControl';
 import { formatApprovalLabel } from '../utils/approvalLabel';
+import { STORY_WORLD_LORE } from '../data/eightStoryNarrativeEngine';
+import { getTableInvestigatorRoster } from '../utils/investigatorImmersion';
 
 type WorkspaceSection = 'overview' | 'evidence' | 'interrogation' | 'extraordinary' | 'report';
 
@@ -178,6 +180,7 @@ export function WitnessesPage() {
   }
 
   const resolved = resolveActiveMystery(state);
+  const roster = getTableInvestigatorRoster(state, localGuestId);
   const activeWitnesses = resolved.witnesses;
   const activeEvidence = resolved.evidence;
   const ch2 = state.chapter2;
@@ -306,10 +309,22 @@ export function WitnessesPage() {
               You are invited to examine them, question their accounts and decide which details
               deserve your attention.
             </p>
-            {resolved.isClassicPreset && (
+            {resolved.isClassicPreset ? (
               <p className="text-[#DFCA9B]/90 pt-1">
-                Notice how their sightings split between two connected places—a private library
-                and a moonlit garden stone arch—and guard against confusing two different phials.
+                {roster.hasNamedPlayers ? `${roster.addressedList}, step` : 'Step'} inside with two
+                connected places in mind: <strong>the velvet-curtained library desk</strong> (tea
+                talk, blotter, and crooked silver opener) and <strong>the moonlit garden stone arch</strong>{' '}
+                (bench letter, golden key, and two very different glass bottles).
+              </p>
+            ) : (
+              <p className="text-[#DFCA9B]/90 pt-1">
+                {roster.hasNamedPlayers ? `${roster.addressedList}, step` : 'Step'} across tonight’s
+                four joined chambers (
+                {resolved.selectedStoryIds
+                  .map((sid) => STORY_WORLD_LORE[sid].chamberName)
+                  .join(', ')}
+                ) and watch where pride, delayed correspondence, or tampered timepieces contradict
+                the physical exhibits.
               </p>
             )}
             <p className="font-display italic text-lg sm:text-xl leading-snug text-[#DFCA9B] pt-1.5">
@@ -589,11 +604,17 @@ export function WitnessesPage() {
             <p>You have heard the witnesses.</p>
             <p>You have examined the evidence.</p>
             <p>You have recorded your suspicions.</p>
-            {resolved.isClassicPreset && (
+            {resolved.isClassicPreset ? (
               <p className="text-[#DFCA9B]/90 pt-1">
                 You now know the blood was real and Alice fell at the stone arch—yet who struck
                 with the silver blade, who sent the bench warning, and what the unfamiliar second
                 phial truly accomplished still wait to be uncovered.
+              </p>
+            ) : (
+              <p className="text-[#DFCA9B]/90 pt-1">
+                {roster.hasNamedPlayers
+                  ? `${roster.addressedList} have weighed six conflicting accounts and six exhibits—yet who engineered the strike against ${resolved.victimName} and how every room’s trail locks together remains veiled until Chapter IV.`
+                  : `You have weighed six conflicting accounts and six exhibits—yet who engineered the strike against ${resolved.victimName} and how every room’s trail locks together remains veiled until Chapter IV.`}
               </p>
             )}
             <p>But the Archive is not yet ready to disclose the truth.</p>

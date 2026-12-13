@@ -38,6 +38,7 @@ import { archiveAudio } from '../utils/sound';
 import { formatApprovalLabel } from '../utils/approvalLabel';
 import { HootsworthCompanionCard } from '../components/ProfessorHootsworth';
 import { ArchivistMilestoneStamp } from '../components/ArchivistStamps';
+import { getTableInvestigatorRoster } from '../utils/investigatorImmersion';
 
 const EMPTY_CH1_WORK_MAP: Record<string, string> = {
   'unknown-1': '',
@@ -99,6 +100,7 @@ export function FourStoriesPage() {
   }
 
   const resolved = resolveActiveMystery(state);
+  const roster = getTableInvestigatorRoster(state, localGuestId);
   const owlDialogue =
     state.archivistEnhancements?.owlDialogue || DEFAULT_ARCHIVIST_ENHANCEMENTS.owlDialogue;
 
@@ -704,12 +706,11 @@ export function FourStoriesPage() {
             {isAppOnly
               ? 'The four missing literary works have been verified. Proceed to unwrap your digital folios and read their restored covers and complete editions.'
               : 'The four missing literary works have been verified. Unwrap the four physical volumes and proceed to unseal their restored covers and complete editions.'}
-            {resolved.isClassicPreset && (
-              <span className="block mt-2 text-[#DFCA9B]/90">
-                Six figures drawn directly from these four shelves stand ready in Chapter II to
-                give conflicting accounts of tonight’s crime.
-              </span>
-            )}
+            <span className="block mt-2 text-[#DFCA9B]/90">
+              {resolved.isClassicPreset
+                ? `${roster.hasNamedPlayers ? `${roster.addressedList}, six` : 'Six'} figures drawn directly from these four shelves stand ready in Chapter II to give conflicting accounts of tonight’s crime.`
+                : `${roster.hasNamedPlayers ? `${roster.addressedList}, six` : 'Six'} figures stepped straight out of ${resolved.revealVolumes.map((v) => v.title).join(', ')}—and their conflicting statements wait behind Chapter II’s door.`}
+            </span>
           </p>
 
           <button

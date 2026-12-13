@@ -60,6 +60,14 @@ import { createDefaultPrideContent } from './prideExpansionData';
 import { createDefaultMusketeersContent } from './musketeersExpansionData';
 import { createDefaultPeterPanContent } from './peterPanExpansionData';
 import { getExpansionWitnessPortraitUrl } from './witnessPortraits';
+import {
+  buildEightStoryBible,
+  buildEightStoryGuestExplanation,
+  EightStoryBible,
+  getVictimBlueprint,
+  STORY_WORLD_LORE,
+} from './eightStoryNarrativeEngine';
+import { getTableInvestigatorRoster } from '../utils/investigatorImmersion';
 
 export const STORY_VISUAL_SYMBOLS: Record<LiteraryStoryId, UnknownWorkSymbol> = {
   'alice-in-wonderland': 'white-rabbit',
@@ -1488,10 +1496,75 @@ export function buildDefaultProposedMystery(setup: HostStorySetupState): Propose
   const sixWordSentence = `WHO SILENCED ${victimFirstUpper} BEHIND CLOSED DOORS`;
 
   const bookTitlesList = selectedIds.map((id) => getStoryCatalogEntry(id).title).join(', ');
+  const chosenWitnessEntries = chosenWitnessIds
+    .map((id) => pool.find((p) => p.witness.id === id))
+    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
   const witnessListText =
-    chosenWitnessNames.length > 0
-      ? chosenWitnessNames.join(', ')
+    chosenWitnessEntries.length > 0
+      ? chosenWitnessEntries.map((w) => w.witness.name).join(', ')
       : 'six key witnesses from the selected volumes';
+  const chamberListText = selectedIds
+    .map((id) => STORY_WORLD_LORE[id].chamberName)
+    .join(', ');
+  const victimLore = STORY_WORLD_LORE[victimEntry.id];
+  const victimBp = getVictimBlueprint(victimEntry.id, victimSlot?.id, victimName, chosenTheme.title);
+  const culpritSame = victimBp.culpritName.toLowerCase().includes(victimName.toLowerCase());
+  const effectiveCulprit = culpritSame ? victimBp.alternateExternalCulprit : victimBp.culpritName;
+
+  const pickedExhibits: EvidenceItem[] = [];
+  selectedIds.forEach((sid) => {
+    const exp = getExpansionStoryData(setup, sid);
+    if (exp) {
+      exp.evidenceProps
+        .filter((p) => p.includedAsOptionalProp)
+        .slice(0, 2)
+        .forEach((p) => {
+          if (pickedExhibits.length < 6) {
+            pickedExhibits.push({
+              id: p.id,
+              numberLabel: `EXHIBIT 0${pickedExhibits.length + 1}`,
+              title: p.title,
+              description: `${p.description} (${p.forensicNote})`,
+            });
+          }
+        });
+    } else {
+      EVIDENCE_ITEMS.filter((ev) => CLASSIC_EVIDENCE_STORY_MAP[ev.id] === sid)
+        .slice(0, 2)
+        .forEach((ev) => {
+          if (pickedExhibits.length < 6) {
+            pickedExhibits.push({
+              ...ev,
+              numberLabel: `EXHIBIT 0${pickedExhibits.length + 1}`,
+            });
+          }
+        });
+    }
+  });
+
+  const synthesized = buildEightStoryGuestExplanation({
+    selectedStoryIds: selectedIds,
+    victimStoryId: victimEntry.id,
+    victimId: victimSlot?.id,
+    victimName,
+    victimRoleNote: victimSlot?.roleNote,
+    themeTitle: chosenTheme.title,
+    themeDescription: chosenTheme.description,
+    witnesses: chosenWitnessEntries.map((e, i) => ({
+      ...e.witness,
+      numberLabel: `WITNESS 0${i + 1}`,
+    })),
+    chapter2HostData: Object.fromEntries(
+      chosenWitnessEntries.map((e) => [e.witness.id, e.hostData])
+    ),
+    evidence: pickedExhibits,
+    chapter4DefaultCodeCards: CHAPTER4_HOST_DATA.defaultCodeCards as Record<
+      Chapter4SymbolId,
+      Chapter4CodeConfig & { symbolOverride?: UnknownWorkSymbol }
+    >,
+    chapter4FinalMessageTarget: finalCipherSentence,
+    sixWordSentence,
+  });
 
   return {
     title: `THE CASE OF ${victimName.toUpperCase()}`,
@@ -1500,15 +1573,15 @@ export function buildDefaultProposedMystery(setup: HostStorySetupState): Propose
     prologueTitle: 'CONFIDENTIAL INCIDENT REPORT',
     prologueBody: `To those seated for the investigation,
 
-A grave incident has occurred within the private literary archive.
+A grave incident has occurred inside the private literary archive tonight.
 
-Evidence of foul play has been discovered. One figure tied to these shelves has been struck down, yet the identity of the victim and the true motive remain withheld while conflicting accounts circulate at the table.
+Somewhere between ${chamberListText}, evidence of genuine foul play has been discovered. One figure tied to these shelves has been struck down—victim of ${effectiveCulprit.includes('agent') ? 'a calculated ambush' : 'deliberate foul play'}—yet both the victim’s name and the culprit’s identity remain strictly withheld while contradictory rumours circulate.
 
-Four literary works were found disturbed (${bookTitlesList}).
+Four literary works were found disturbed upon the shelves (${bookTitlesList}).
 
-Six physical exhibits linked to those volumes have been recovered for your inspection, and six witnesses (${witnessListText}) have left sworn depositions—each concealing part of the truth beneath loyalty, pride, jealousy, or imperfect memory.
+Six physical exhibits connected to those chambers have been recovered for your inspection, and six witnesses (${witnessListText}) have signed sworn depositions—each protecting pride, loyalty, debts, or alibis behind partial truth.
 
-Do not rely upon appearances alone. Examine every clue, test each contradiction, and uncover what befell the victim before the Archive seals close.
+You have been summoned—not as spectators, but as investigators. Examine every exhibit, challenge every alibi, and reconstruct what unfolded in ${victimLore.chamberName} before the Archive closes.
 
 Yours faithfully,
 
@@ -1516,34 +1589,11 @@ THE ARCHIVIST
 Keeper of the Private Collection`,
     sixWordSentence,
     finalCipherSentence,
-    victimLetterTitle: `FINAL DISPATCH CONCERNING ${victimName.toUpperCase()}`,
-    victimLetterBody: `To whoever unsealed the final coordinates,
-
-If you are reading these lines, then you have crossed the last threshold between the four volumes and found what remained hidden behind appearances.
-
-What struck ${victimName} (${victimEntry.title}) was neither simple chance nor a tale invented for guests. ${chosenTheme.title} guided every misdirection inside this Archive: ${chosenTheme.description}
-
-Among the six witnesses you questioned—${witnessListText}—more than one guarded a private secret that distorted the timeline of that evening. Only when the physical exhibits are set beside their contradictions does the true hand behind the crime emerge.
-
-Preserve the record faithfully, and judge with proof rather than assumption.
-
-THE ARCHIVIST
-In the matter of ${victimName}`,
-    mysteryExplanationTitle: `THE MYSTERY OF ${victimName.toUpperCase()}`,
-    mysteryExplanationParagraphs: [
-      `Tonight, your table investigated the disturbance across four distinct literary shelves: ${bookTitlesList}.`,
-      `The victim at the centre of this Archive was ${victimName} of ${victimEntry.title}—${victimSlot?.roleNote || 'a central figure entangled in hidden alliances and concealed evidence.'}`,
-      `Framed around "${chosenTheme.title}", the mystery drew directly upon the sworn testimonies, secrets, and contradictions of ${witnessListText}.`,
-      `By matching all twenty-four clue fragments, examining the six physical exhibits, testing your mastery of all four volumes, and decoding "${finalCipherSentence}", you reconstructed the hidden truth of the Archive.`,
-    ],
-    hostClosingSpeechParagraphs: [
-      `We began tonight with four chosen books (${bookTitlesList}), six witnesses (${witnessListText}), and a sealed incident whose victim remained unnamed.`,
-      `Piece by piece, you looked past surface poise, unreliable memories, and deliberate misdirection across every shelf.`,
-      `At the centre stood ${victimName} of ${victimEntry.title}—drawn directly into the web of ${chosenTheme.title.toLowerCase()}.`,
-      `Every clue, physical exhibit, witness secret, and coded page pointed toward one coherent truth behind that fateful hour.`,
-      `Let ${victimName}’s restored record remain a testament to patience over haste.`,
-      `Thank you for bringing discernment and curiosity to The Chaptered Archive.`,
-    ],
+    victimLetterTitle: synthesized.victimLetterTitle,
+    victimLetterBody: synthesized.victimLetterBody,
+    mysteryExplanationTitle: synthesized.title,
+    mysteryExplanationParagraphs: synthesized.paragraphs,
+    hostClosingSpeechParagraphs: synthesized.hostClosingSpeechParagraphs,
   };
 }
 
@@ -1636,6 +1686,7 @@ export interface ResolvedArchiveMystery {
   hostFinalSpeechParagraphs: string[];
   finalRegisterSummary: string;
   fourStoryBooksReference: BookClue[];
+  eightStoryBible?: EightStoryBible;
 }
 
 export function resolveActiveMystery(state: ArchiveProgressState): ResolvedArchiveMystery {
@@ -2330,31 +2381,42 @@ export function resolveActiveMystery(state: ArchiveProgressState): ResolvedArchi
       ? sixWordTokens
       : ['TRUTH', 'HIDES', 'BEHIND', 'THESE', 'FOUR', 'VOLUMES'];
 
-  const customEpilogueRecord: ResolvedArchiveMystery['epilogueFinalRecord'] = {
-    eyebrow: `First Ending · Case Resolution · ${victimEntry.title}`,
-    title: `THE FINAL RECORD OF ${victimName.toUpperCase()}`,
-    openingLines: [
-      `The investigation across ${activeBookTitlesList} is closed.`,
-      `You questioned six voices—${witnessNamesList}.`,
-      `You tested ${pickedEvidence.map((e) => e.title.toLowerCase()).slice(0, 3).join(', ')}, and three further exhibits against every contradiction.`,
-      `And every shelf led back to ${victimEntry.title}.`,
-    ],
-    pivotLine: `At the centre of this Archive stood ${victimName}—and ${proposed.themeTitle.toLowerCase()}.`,
-    revealLines: [
-      `Victim: ${victimName} (${victimEntry.title}).`,
-      `Governing Truth: ${proposed.themeTitle}`,
-    ],
-    factualExplanations: [
-      `Four disturbed literary shelves restored: ${activeBookTitlesList}.`,
-      `Confirmed victim: ${victimName} of ${victimEntry.title} — ${victimSlot?.roleNote || 'standing at the convergence of all four volumes.'}`,
-      `Six sworn witnesses examined: ${witnessNamesList}.`,
-      `Six physical exhibits weighed against the timeline: ${exhibitTitlesList}.`,
-      `Governing motive and pattern: ${proposed.themeTitle} — ${proposed.themeDescription}`,
-      `Restored six-word archive fragment: "${paddedSixWords.join(' ')}".`,
-      `Chronology of the four volumes established: ${sortedByYear.map((s) => `${s.cat.year} ${s.cat.title}`).join(' → ')}.`,
-      `Final Codex instruction decoded for ${victimName}’s dossier: ${chapter4FinalMessageTarget}`,
-    ],
+  const roster = getTableInvestigatorRoster(state);
+  const sixWordSentenceResolved = paddedSixWords.join(' ');
+  const availableThemes = getAllAvailableThemesForStories(activeSetup, selectedIds);
+  const chosenThemeObj =
+    availableThemes.find((t) => t.id === activeSetup.selectedMysteryThemeId) || availableThemes[0];
+  const resolvedThemeTitle = proposed.themeTitle || chosenThemeObj?.title || 'Hidden Secrets';
+  const resolvedThemeDescription =
+    proposed.themeDescription || chosenThemeObj?.description || '';
+
+  const resolutionEngineInput = {
+    selectedStoryIds: selectedIds,
+    victimStoryId,
+    victimId: victimSlot?.id,
+    victimName,
+    victimRoleNote: victimSlot?.roleNote || '',
+    themeTitle: resolvedThemeTitle,
+    themeDescription: resolvedThemeDescription,
+    witnesses,
+    chapter2HostData,
+    evidence: pickedEvidence,
+    chapter4DefaultCodeCards,
+    chapter4FinalMessageTarget,
+    sixWordSentence: sixWordSentenceResolved,
   };
+
+  const eightStoryBible = buildEightStoryBible(resolutionEngineInput, roster);
+  const guestSynthesis = buildEightStoryGuestExplanation(resolutionEngineInput, roster);
+
+  const isLegacyGenericProposal =
+    !activeSetup.proposedMystery ||
+    proposed.mysteryExplanationParagraphs[0]?.startsWith(
+      'Tonight, your table investigated the disturbance across four distinct literary shelves:'
+    );
+
+  const customEpilogueRecord: ResolvedArchiveMystery['epilogueFinalRecord'] =
+    guestSynthesis.epilogueFinalRecord;
 
   const timeRetrospective = sortedByYear.map((s) => {
     const tp = STORY_TIME_PROFILES[s.storyId];
@@ -2440,15 +2502,26 @@ export function resolveActiveMystery(state: ArchiveProgressState): ResolvedArchi
     chapter4FinalMessageTarget,
     chapter4DefaultCodeCards,
     symbolOverrideBySlot,
-    victimLetterTitle: proposed.victimLetterTitle,
-    victimLetterBody: proposed.victimLetterBody,
-    mysteryExplanationTitle: proposed.mysteryExplanationTitle,
-    mysteryExplanationParagraphs: proposed.mysteryExplanationParagraphs,
+    victimLetterTitle: isLegacyGenericProposal
+      ? guestSynthesis.victimLetterTitle
+      : proposed.victimLetterTitle,
+    victimLetterBody: isLegacyGenericProposal
+      ? guestSynthesis.victimLetterBody
+      : proposed.victimLetterBody,
+    mysteryExplanationTitle: isLegacyGenericProposal
+      ? guestSynthesis.title
+      : proposed.mysteryExplanationTitle,
+    mysteryExplanationParagraphs: isLegacyGenericProposal
+      ? guestSynthesis.paragraphs
+      : proposed.mysteryExplanationParagraphs,
     epilogueFinalRecord: customEpilogueRecord,
     timeRetrospective,
     timeLastPage,
-    hostFinalSpeechParagraphs: proposed.hostClosingSpeechParagraphs,
-    finalRegisterSummary: `${victimName} (${victimEntry.title}) stood at the centre of "${proposed.themeTitle}" across ${activeBookTitlesList}.`,
+    hostFinalSpeechParagraphs: isLegacyGenericProposal
+      ? guestSynthesis.hostClosingSpeechParagraphs
+      : proposed.hostClosingSpeechParagraphs,
+    finalRegisterSummary: guestSynthesis.finalRegisterSummary,
     fourStoryBooksReference,
+    eightStoryBible,
   };
 }

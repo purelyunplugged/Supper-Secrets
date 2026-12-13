@@ -21,6 +21,7 @@ import { DetectiveCertificate } from '../components/DetectiveCertificate';
 import { InvestigationBriefCard } from '../components/InvestigationBriefCard';
 import { HootsworthCompanionCard } from '../components/ProfessorHootsworth';
 import { ArchivistMilestoneStamp } from '../components/ArchivistStamps';
+import { getTableInvestigatorRoster } from '../utils/investigatorImmersion';
 
 export function EpiloguePage({
   onOpenFinalRegister,
@@ -43,6 +44,7 @@ export function EpiloguePage({
   const owlDialogue = arch?.owlDialogue || DEFAULT_ARCHIVIST_ENHANCEMENTS.owlDialogue;
   const isAppOnly = state.playMode === 'digital-hostless';
   const resolved = resolveActiveMystery(state);
+  const roster = getTableInvestigatorRoster(state, localGuestId);
   const finalRecord = resolved.epilogueFinalRecord;
   const timeLastPage = resolved.timeLastPage;
 
@@ -167,6 +169,11 @@ export function EpiloguePage({
           <ArchivalDivider className="max-w-xs mx-auto mb-6" />
 
           <div className="max-w-xl mx-auto space-y-1.5 text-base sm:text-lg text-[#EDE3CE]/90">
+            {roster.hasNamedPlayers && (
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#C9A86A]/90 pb-1">
+                Entered in the name of {roster.addressedList}
+              </p>
+            )}
             {finalRecord.openingLines.map((line) => (
               <p key={line}>{line}</p>
             ))}
@@ -268,8 +275,12 @@ export function EpiloguePage({
           <p>Four stories. Six witnesses. One mystery.</p>
           <p>
             {resolved.isClassicPreset
-              ? 'And an ending nobody expected.'
-              : `And at its heart, the restored truth of ${resolved.victimName}.`}
+              ? roster.hasNamedPlayers
+                ? `And an ending nobody expected—unsealed by ${roster.addressedList}.`
+                : 'And an ending nobody expected.'
+              : `And at its heart, the restored truth of ${resolved.victimName}${
+                  roster.hasNamedPlayers ? `—recovered by ${roster.addressedList}` : ''
+                }.`}
           </p>
         </div>
 

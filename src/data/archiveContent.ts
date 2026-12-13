@@ -1086,25 +1086,23 @@ export const DEFAULT_EDITABLE_TEXTS: EditableTexts = {
   archivistLetterTitle: 'CONFIDENTIAL INCIDENT REPORT',
   archivistLetterBody: `To those seated for the investigation,
 
-A grave incident has occurred within the private literary archive.
+A grave incident has occurred within the private literary archive tonight.
 
-Evidence of foul play has been discovered.
+Inside these quiet corridors—between a velvet-curtained library lamp and the cold stones of the garden arch—evidence of genuine foul play has been discovered.
 
-One individual is believed to have been murdered. The circumstances surrounding the crime remain unknown, and the identity of the victim has been withheld.
+One individual met a real and violent end beneath this roof. The victim’s name, the hand that struck, and the full sequence of what followed remain withheld from the record.
 
-Four literary works were found disturbed.
+Four literary works were found disturbed upon the shelves, each bound to the hour this crime unfolded.
 
-Several objects were recovered from the scene, including a sealed letter, a mysterious bottle and an item believed to be a weapon.
+Six physical objects have been recovered from the scene—including a wax-sealed warning beneath a garden bench, a blood-stained sheet of paper, a silver letter opener, and two very different glass vessels.
 
-Six witnesses have been identified. Each has provided an account of the events, although their statements contain significant inconsistencies.
+Six witnesses stepped forward from these very corridors. Each offers sworn observations, yet their accounts fracture between fear, pride, vanity, and imperfect memory.
 
 No reliable conclusion has yet been reached.
 
-You have been summoned to examine the evidence, question the witnesses and establish the truth.
+You have been summoned—not as spectators, but as the investigators entrusted with setting this Archive right. Examine every object, test every contradiction between rooms, and do not trust appearances.
 
-You are advised not to trust appearances.
-
-The archive has a history of keeping secrets.
+This Archive keeps deep secrets—until its true readers step inside.
 
 Yours faithfully,
 

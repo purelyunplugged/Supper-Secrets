@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Compass, FileCheck2, ListChecks } from 'lucide-react';
-import { CHAPTER_BRIEFS, ChapterInvestigationBrief } from '../data/archiveContent';
+import { useArchive } from '../context/ArchiveContext';
+import { ChapterInvestigationBrief } from '../data/archiveContent';
+import { resolveActiveMystery } from '../data/customMysteryResolver';
+import { getResolvedChapterBrief } from '../data/eightStoryNarrativeEngine';
 
 export function InvestigationBriefCard({
   briefId,
@@ -16,8 +19,17 @@ export function InvestigationBriefCard({
   briefOverride?: Partial<ChapterInvestigationBrief>;
 }) {
   const [open, setOpen] = useState(defaultOpen);
+  const { state, localGuestId, localGuestName } = useArchive();
+  const resolved = resolveActiveMystery(state);
+  const dynamicBrief = getResolvedChapterBrief(
+    briefId,
+    state,
+    resolved,
+    localGuestId,
+    localGuestName
+  );
   const brief: ChapterInvestigationBrief = {
-    ...CHAPTER_BRIEFS[briefId],
+    ...dynamicBrief,
     ...(briefOverride || {}),
   };
 
@@ -106,7 +118,15 @@ export function DiscoveryRecordCard({
   badgeLabel?: string;
   className?: string;
 }) {
-  const brief = CHAPTER_BRIEFS[briefId];
+  const { state, localGuestId, localGuestName } = useArchive();
+  const resolved = resolveActiveMystery(state);
+  const brief = getResolvedChapterBrief(
+    briefId,
+    state,
+    resolved,
+    localGuestId,
+    localGuestName
+  );
 
   return (
     <section

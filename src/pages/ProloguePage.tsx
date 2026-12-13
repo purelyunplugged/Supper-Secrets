@@ -12,6 +12,7 @@ import { DEFAULT_ARCHIVIST_ENHANCEMENTS } from '../data/archiveContent';
 import { HootsworthCompanionCard } from '../components/ProfessorHootsworth';
 import { ArchivistMilestoneStamp } from '../components/ArchivistStamps';
 import { resolveActiveMystery } from '../data/customMysteryResolver';
+import { getTableInvestigatorRoster } from '../utils/investigatorImmersion';
 
 export function ProloguePage() {
   const {
@@ -35,12 +36,19 @@ export function ProloguePage() {
   const [myNameDraft, setMyNameDraft] = useState(localGuestName || '');
 
   const resolved = resolveActiveMystery(state);
+  const roster = getTableInvestigatorRoster(state, localGuestId, localGuestName);
   const owlDialogue =
     state.archivistEnhancements?.owlDialogue || DEFAULT_ARCHIVIST_ENHANCEMENTS.owlDialogue;
 
   const paragraphs = resolved.prologueBody
     .split(/\n\s*\n/)
-    .map((p) => p.trim())
+    .map((p, idx) => {
+      const trimmed = p.trim();
+      if (idx === 0 && roster.hasNamedPlayers && /^To those seated for the investigation,$/i.test(trimmed)) {
+        return `To ${roster.addressedList} — seated tonight for the investigation,`;
+      }
+      return trimmed;
+    })
     .filter(Boolean);
 
   const activeGuestIds = Object.keys(state.guestProfiles || {});
@@ -300,9 +308,11 @@ export function ProloguePage() {
           <div className="py-3 sm:py-5 text-center">
             <ScrollText className="w-9 h-9 text-[#C9A86A]/75 mx-auto mb-3" strokeWidth={1.1} />
             <p className="text-base sm:text-lg leading-relaxed text-[#EDE3CE]/90 max-w-xl mx-auto mb-6">
-              {isAppOnly
-                ? 'Six digital dossier fragments are ready. Open your personal copy of the report to begin the investigation.'
-                : 'Six fragments have been distributed. Open your personal copy of the report to begin the investigation.'}
+              {roster.hasNamedPlayers
+                ? `${roster.addressedList}: six sealed fragments await your scrutiny at the table. Step inside and unfold your personal copy of the report to begin.`
+                : isAppOnly
+                  ? 'Six digital dossier fragments are ready. Open your personal copy of the report to begin the investigation.'
+                  : 'Six fragments have been distributed. Open your personal copy of the report to begin the investigation.'}
             </p>
             <button
               type="button"

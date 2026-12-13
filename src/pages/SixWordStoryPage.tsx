@@ -33,6 +33,9 @@ import { LockedChamber } from '../components/LockedChamber';
 import { HootsworthCompanionCard } from '../components/ProfessorHootsworth';
 import { ArchivistMilestoneStamp } from '../components/ArchivistStamps';
 import { formatApprovalLabel } from '../utils/approvalLabel';
+import { STORY_WORLD_LORE } from '../data/eightStoryNarrativeEngine';
+import { LiteraryStoryId } from '../types/archive';
+import { getTableInvestigatorRoster } from '../utils/investigatorImmersion';
 
 const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'] as const;
 
@@ -85,6 +88,15 @@ export function SixWordStoryPage() {
 
   const ch3 = state.chapter3;
   const resolved = resolveActiveMystery(state);
+  const roster = getTableInvestigatorRoster(state, localGuestId);
+  const activeBookTitles = resolved.revealVolumes.map((v) => v.title).join(', ');
+  const activeChamberSummary = Array.from(
+    new Set(
+      resolved.revealVolumes
+        .map((v) => STORY_WORLD_LORE[v.id as LiteraryStoryId]?.chamberName)
+        .filter(Boolean)
+    )
+  ).join(', ');
   const owlDialogue =
     state.archivistEnhancements?.owlDialogue || DEFAULT_ARCHIVIST_ENHANCEMENTS.owlDialogue;
   const activeGuestIds = Object.keys(state.guestProfiles || {});
@@ -177,11 +189,21 @@ export function SixWordStoryPage() {
           <ArchivalDivider className="max-w-xs mx-auto mb-8" />
 
           <div className="max-w-xl mx-auto space-y-3 text-base sm:text-lg leading-snug text-[#EDE3CE]/92 mb-10">
-            <p>You have identified the four restored volumes and questioned six witnesses.</p>
-            {resolved.isClassicPreset && (
+            <p>
+              {roster.hasNamedPlayers
+                ? `${roster.addressedList}, you have identified the four restored volumes and questioned six conflicting witnesses.`
+                : 'You have identified the four restored volumes and questioned six witnesses.'}
+            </p>
+            {resolved.isClassicPreset ? (
               <p className="text-[#DFCA9B]/90">
                 Yet the sealed warning beneath the stone bench and the second unlabelled phial
-                still lack a clear connection.
+                between the library desk and the garden arch still lack a clear connection.
+              </p>
+            ) : (
+              <p className="text-[#DFCA9B]/90">
+                Across {activeBookTitles} ({activeChamberSummary || 'the Private Wing'}), the
+                exhibits and witness accounts point toward {resolved.victimName}—yet one withheld
+                phrase still separates polite alibis from the truth.
               </p>
             )}
             <p>
@@ -309,7 +331,11 @@ export function SixWordStoryPage() {
           />
 
           <div className="max-w-lg mx-auto space-y-2.5 text-base leading-snug text-[#EDE3CE]/90 mb-7">
-            <p>All six fragments have been placed in order.</p>
+            <p>
+              {roster.hasNamedPlayers
+                ? `${roster.addressedList}, all six fragments now stand in their rightful order.`
+                : 'All six fragments have been placed in order.'}
+            </p>
             {resolved.isClassicPreset ? (
               <p>
                 Echoing Romeo’s sealed warning—<em>“Some doors are opened only once.”</em>—these
@@ -317,7 +343,11 @@ export function SixWordStoryPage() {
                 who struck Alice in the library and how did she cross back?
               </p>
             ) : (
-              <p>The suspicion you have long entertained grows harder to ignore.</p>
+              <p>
+                Together across {activeBookTitles}, these words sharpen every contradiction around{' '}
+                {resolved.victimName}’s fate—leaving only the coded coordinates to locate who sealed
+                the final record.
+              </p>
             )}
             <p>Yet the Archive has not yet yielded its final secret.</p>
             <p className="font-display italic text-xl text-[#DFCA9B] pt-1">
@@ -505,8 +535,8 @@ export function SixWordStoryPage() {
 
           <p className="text-base leading-relaxed text-[#EDE3CE]/88 max-w-xl mx-auto mb-7">
             {resolved.isClassicPreset
-              ? 'Notice how this stark six-word rule answers Romeo’s sealed bench warning (“Some doors are opened only once.”)—yet leaves one riddle standing for Chapter IV: if death opens only once, who forced that door in the library, and how did Alice pass back through it?'
-              : 'Consider carefully what these six words imply—and remember that the Archive offers no explanation before its final chapter.'}
+              ? `${roster.hasNamedPlayers ? `${roster.addressedList}, notice` : 'Notice'} how this stark six-word rule answers Romeo’s sealed bench warning (“Some doors are opened only once.”)—yet leaves one riddle standing for Chapter IV: if death opens only once, who forced that door in the library, and how did Alice pass back through it?`
+              : `${roster.hasNamedPlayers ? `${roster.addressedList}, consider` : 'Consider'} carefully how these words cut through the alibis across ${activeBookTitles}: in Chapter IV, the four coded dossiers reveal where ${resolved.victimName}’s decisive truth was hidden.`}
           </p>
 
           {!state.hiddenDiscoveryIds.includes('chapter3') && (

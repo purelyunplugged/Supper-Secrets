@@ -778,64 +778,74 @@ function buildHostMasterChronology(
   ch4MessageDeciphered: boolean,
   ch4LetterUnlocked: boolean
 ): HostMasterEvent[] {
-  if (isCustomMystery) {
-    const victimName = resolved.victimName || 'The Victim';
-    return [
-      {
-        id: 'host-custom-1',
-        chronologyOrder: 10,
-        timeWindow: 'Before Dusk · Escalation Among Shelves',
-        phaseTitle: '1. Underlying Conflict & Motive',
-        location: 'Private Archive',
-        actualTruth: `${victimName} was drawn into the conflict rooted in ${resolved.mysteryExplanationParagraphs[0] || 'the selected volumes'}.`,
-        surfaceAppearance: 'Guests begin with only the Prologue’s unnamed disturbance.',
-        linkedWitnessIds: resolved.witnesses.slice(0, 2).map((w) => w.id),
-        linkedEvidenceIds: resolved.evidence.slice(0, 2).map((e) => e.id),
-        guestVisibility: prologueRevealed ? 'partial' : 'hidden',
-        guestVisibilityNote: prologueRevealed
-          ? 'Prologue confirmed; guests gathering early witness threads.'
-          : 'Not yet opened by guests.',
-      },
-      {
-        id: 'host-custom-2',
-        chronologyOrder: 20,
-        phaseTitle: '2. Contradictions & Evidence Trail',
-        timeWindow: 'Evening · Six Depositions',
-        location: 'Archive Chambers',
-        actualTruth:
-          'Each of the six witnesses withholds or reframes key moments around the physical exhibits.',
-        surfaceAppearance: 'Fragmented witness statements and six physical exhibits.',
-        linkedWitnessIds: resolved.witnesses.map((w) => w.id),
-        linkedEvidenceIds: resolved.evidence.map((e) => e.id),
-        guestVisibility: chapter2Completed
+  if (isCustomMystery && resolved.eightStoryBible) {
+    return resolved.eightStoryBible.chronologicalPhases.map((phase, idx) => {
+      const isPrologueOrCh1 = idx === 0;
+      const isWitnessPhase = idx === 1 || idx === 2 || idx === 3;
+      const isCipherPhase = idx === 4;
+      const isEpiloguePhase = idx >= 5;
+
+      const linkedWitnessIds = isWitnessPhase
+        ? resolved.witnesses.slice((idx - 1) * 2, (idx - 1) * 2 + 2).map((w) => w.id)
+        : [];
+      const linkedEvidenceIds = isWitnessPhase
+        ? resolved.evidence.slice((idx - 1) * 2, (idx - 1) * 2 + 2).map((e) => e.id)
+        : [];
+
+      const guestVisibility: HostMasterEvent['guestVisibility'] = isPrologueOrCh1
+        ? chapter1BooksRevealed
           ? 'discovered'
-          : reviewedIds.size > 0 || examinedEvIds.size > 0
+          : prologueRevealed
             ? 'partial'
-            : 'hidden',
-        guestVisibilityNote: `${reviewedIds.size}/6 witnesses · ${examinedEvIds.size}/6 exhibits inspected.`,
-      },
-      {
-        id: 'host-custom-3',
-        chronologyOrder: 30,
-        phaseTitle: '3. Concealment Behind the Clock & Resolution',
-        timeWindow: 'Late Night · Final Seal',
-        location: 'Archive Clock & Epilogue',
-        actualTruth: resolved.finalRegisterSummary,
-        surfaceAppearance: `Protected behind "${resolved.chapter4FinalMessageTarget}" until unsealed.`,
-        linkedWitnessIds: [],
-        linkedEvidenceIds: [],
-        guestVisibility: ch4LetterUnlocked
-          ? 'discovered'
-          : ch4MessageDeciphered || chapter3Solved
-            ? 'partial'
-            : 'hidden',
-        guestVisibilityNote: ch4LetterUnlocked
-          ? 'Final letter & truth unsealed for guests.'
-          : ch4MessageDeciphered
-            ? 'Clock message solved; final letter awaiting Host unlock.'
-            : 'Still hidden from guests.',
-      },
-    ];
+            : 'hidden'
+        : isWitnessPhase
+          ? chapter2Completed
+            ? 'discovered'
+            : reviewedIds.size > 0 || examinedEvIds.size > 0
+              ? 'partial'
+              : 'hidden'
+          : isCipherPhase
+            ? ch4MessageDeciphered
+              ? 'discovered'
+              : chapter3Solved
+                ? 'partial'
+                : 'hidden'
+            : isEpiloguePhase && ch4LetterUnlocked
+              ? 'discovered'
+              : 'hidden';
+
+      const guestVisibilityNote = isPrologueOrCh1
+        ? chapter1BooksRevealed
+          ? 'Four books restored; initial scene tension revealed.'
+          : prologueRevealed
+            ? 'Prologue confirmed; guests restoring four shelves.'
+            : 'Not yet opened by guests.'
+        : isWitnessPhase
+          ? `${reviewedIds.size}/6 witnesses · ${examinedEvIds.size}/6 exhibits examined.`
+          : isCipherPhase
+            ? ch4MessageDeciphered
+              ? `Decoded "${resolved.chapter4FinalMessageTarget}".`
+              : chapter3Solved
+                ? 'Six-word phrase solved; cipher coordinates in progress.'
+                : 'Still sealed behind Chapters III–IV.'
+            : ch4LetterUnlocked
+              ? 'Final dispatch & complete explanation revealed to guests.'
+              : 'Strictly sealed until Epilogue unsealing.';
+
+      return {
+        id: `host-custom-phase-${phase.stepNumber}`,
+        chronologyOrder: phase.stepNumber * 10,
+        timeWindow: phase.timeWindow,
+        phaseTitle: phase.phaseTitle,
+        location: phase.location,
+        actualTruth: `${phase.whatActuallyHappened} (${phase.whatGuestsEventuallyDiscover})`,
+        surfaceAppearance: `${phase.whatWitnessesBelieved} · Initial Guest Suspect: ${phase.whatGuestsInitiallySuspect}`,
+        linkedWitnessIds,
+        linkedEvidenceIds,
+        guestVisibility,
+        guestVisibilityNote,
+      };
+    });
   }
 
   const rabbitAsked = Boolean(interrogations['white-rabbit']?.answerRevealed);
